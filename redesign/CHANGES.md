@@ -11,6 +11,32 @@ This is a **copy** of the homepage, redesigned. The live website
 
 ---
 
+## Version 2 (latest): what's new
+
+**Online preview link:** https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj
+
+| What | Details |
+|---|---|
+| **New hero video** | A 12-second cinematic loop of camels crossing the dunes, camel feet in the sand ripples and a caravan on a dune ridge. All three clips share one warm colour grade, and the end flows back into the start so you never see a jump. It also zooms in and out very slowly, so the first screen keeps moving like an animation. |
+| **Less text on the first screen** | Only the headline "The real Thar. *Not a tourist show.*" and two buttons sit over the video. The long paragraph is gone, and the quick-booking bar moved into a slim strip just below the video (desktop). |
+| **Modern colour theme** | "Golden City at night": sandstone white, midnight indigo for the dark sections (instead of brown), saffron/terracotta buttons and gold highlights. Text colours pass WCAG AA contrast. |
+| **Stronger intro animation** | The video opens like a window as the loading screen wipes away, then the headline letters rise one by one with a slight tilt. As you scroll down, the video shrinks into a rounded frame. |
+| **Floating photos** | 4 new Jaisalmer photos (decorated camel, the fort with birds, a haveli street, resting camels) float around the intro text. They move at different speeds when you scroll and follow the mouse slightly (desktop). |
+| **NEW: "A night in the Thar"** | The overnight safari hour by hour, from 2:00 pm pickup to 11:00 am drop-off, in 8 steps. On desktop the page pins and the steps slide sideways while the **background sky changes with the time of day**: sand, then golden, sunset orange, dusk purple, a starry night with a rising moon, a pink dawn and morning. A big clock shows the time of the step you are looking at. On phones it becomes a vertical story with the same colours. |
+| **NEW: Safari finder** | 3 quick questions (time, who's coming, what matters most) suggest the right package with its photo, time and price, then send it to Sawai Dan on WhatsApp in one tap. |
+| **Night-sky oval** | The "Silence, stars & sand" oval now opens onto a moving Milky Way night-sky video instead of a still photo. |
+| **NEW: "Tourist dune point, or the real Thar?"** | A drag slider compares a crowded tourist dune point (jeeps, crowds) with an empty dune with just a cameleer and his camel. It wiggles once by itself so people know they can drag it. |
+| **Small touches** | A thin saffron progress line at the top of the page, a subtle film-grain texture, a 3D tilt and light glint on the safari cards (desktop), and a shorter intro paragraph. |
+
+Tested in Chrome on desktop (1440 px) and phone (390 px) sizes: no errors. All links, the finder and the WhatsApp buttons work.
+
+### Please also confirm (version 2)
+
+7. **"A night in the Thar" times:** 2:00 pm pickup, 3:30 pm village, 4:30 pm camel ride, 6:15 pm sunset, 7:30 pm folk music and dinner, 10:00 pm sleep on the dunes (or in camp), 6:30 am sunrise and chai, 11:00 am drop-off. These follow your Overnight Camel Safari (2 pm to 11 am) and your photos, but the exact times are my estimate. Please correct anything that differs.
+8. **Safari finder suggestions:** for example "one night + comfort" suggests Luxury Overnight Camping, and "two nights + culture" suggests Real Desert Adventure with Village Tour. Tell me if Sawai Dan would recommend differently.
+
+---
+
 ## 1. Mistakes fixed on the current site
 
 | # | On the live site now | In the new copy |
@@ -91,15 +117,27 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 
 ## 6. Photos and videos used
 
-- **Your own photos** from the current site (logo, Sawai Dan, Dr. Charan, all package, room, tour and car photos, badges and signature), converted to fast-loading WebP.
-- **2 free stock videos from Pexels** (free for commercial use, no credit required):
-  - Hero: empty Thar desert at dusk, drone footage: pexels.com/video/drone-footage-of-a-desert-4797159/
-  - Tours band: aerial view of Jaisalmer Fort: pexels.com/video/majestic-aerial-view-of-jaisalmer-fort-india-36767561/
-- **Tip:** a 15–20 second video of **your own** camels or camp at sunset would make the hero even stronger. Send one and I'll swap it in.
+- **Your own photos** from the current site (logo, Sawai Dan, Dr. Charan, all package, room, tour and car photos, badges and signature), converted to fast-loading WebP. The "night in the Thar" timeline also uses your village, folk-music and camp photos.
+- **Free stock videos** (free for commercial use, no credit required):
+  - Hero montage, from Mixkit (Mixkit Stock Video Free License): "Camels walking in the desert" (mixkit.co clip 4285), "Camels crossing the desert" (7087) and "Caravan of camels crossing the desert" (7320). Colour-graded and joined into one loop.
+  - Night sky (oval and timeline), from Mixkit: "Starry night in the desert" (46119).
+  - Tours band, from Pexels: aerial view of Jaisalmer Fort, pexels.com/video/majestic-aerial-view-of-jaisalmer-fort-india-36767561/
+  - Tourist dune point (compare slider), a still from Pexels video 38991317, "Camel caravan at sunset in Rajasthan desert".
+- **Free photos from Unsplash** (Unsplash License: free for commercial use, credit appreciated but not required). All taken in Jaisalmer or the Thar:
+  - Camel rider at sunset: Sumit Kr Sau (unsplash.com/photos/DmK8oBcHLck)
+  - Riders on the dunes: Oren Yomtov (unsplash.com/photos/FAcfTXBw95s)
+  - Decorated camel: Rishabh dev (unsplash.com/photos/DKLf--tpmA8)
+  - Jaisalmer Fort ramparts: Dario Morandotti (unsplash.com/photos/t7nAmctAYt8)
+  - Dunes at sunset: Arshla Jindal (unsplash.com/photos/5QMujm4KJPA)
+  - Three camels resting: Hardik Moradiya (unsplash.com/photos/2E5b80ReS7A)
+  - Haveli street: ViRaL Patel (unsplash.com/photos/uy3kVWrmRhg)
+  - Fort with birds: jacopo marello (unsplash.com/photos/bOti4ZCWD7A)
+  - Cameleer on an empty dune: Shravan K Acharya (unsplash.com/photos/vFvfgCnrW4A)
+- **Tip:** a 15–20 second video of **your own** camels and camp at sunset would make the hero even more personal. Send one and I'll grade it to match and swap it in.
 
 ## 7. For the developer (technical notes)
 
-- **Files:** `index.html`, `assets/css/style.css`, `assets/js/main.js`, images in `assets/img/` (WebP), videos in `assets/video/` (H.264 MP4: hero 1.1 MB, fort 2.6 MB).
+- **Files:** `index.html`, `assets/css/style.css`, `assets/js/main.js` (core animations), `assets/js/enhance.js` (version 2: timeline, finder, compare slider, floating photos, card tilt), images in `assets/img/` (WebP), videos in `assets/video/` (H.264 MP4, no sound: hero 2.6 MB, night sky 1.6 MB, fort 2.6 MB; the night-sky and fort videos load only when you scroll near them).
 - **Libraries** (in `assets/js/vendor/`, no CDN needed): GSAP 3.15.1 with ScrollTrigger and SplitText (free under the GSAP Standard License) and Lenis 1.3.30 for smooth scrolling (MIT).
 - **Links** to other pages use the live site's full URLs so the copy works by itself. On the real site they can become relative links.
 - **Packages are hard-coded** in this copy. The live site renders them from its CMS, so the developer should connect the new card design to the same data.

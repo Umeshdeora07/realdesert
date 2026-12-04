@@ -106,20 +106,24 @@
   /* ---------- Hero entrance ---------- */
   function heroIntro(tl) {
     var title = $('[data-hero-title]');
-    var startAt = '-=0.75';
-    tl.fromTo('.hero__video', { scale: 1.25 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, startAt);
+    var startAt = '-=0.95';
+    // The video opens like a window while the loader wipes away
+    tl.fromTo('.hero__media', { clipPath: 'inset(16% 24% 16% 24% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.9, ease: 'expo.inOut', clearProps: 'clipPath' }, startAt)
+      .fromTo('.hero__video', { scale: 1.45 }, { scale: 1, duration: 2.6, ease: 'expo.out' }, '<');
     if (title && window.SplitText) {
-      var split = window.SplitText.create(title, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-      tl.from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.1 }, '<0.15');
+      // Letters rise one by one out of a mask, with a slight tilt
+      var split = window.SplitText.create(title, { type: 'lines,chars', mask: 'lines', linesClass: 'split-line', charsClass: 'split-char' });
+      tl.from(split.chars, { yPercent: 115, rotate: 7, transformOrigin: '0% 100%', duration: 1.5, stagger: 0.022, ease: 'expo.out' }, '<0.7');
     }
-    tl.from('.hero__eyebrow, .hero__lead, .hero__ctas', { autoAlpha: 0, y: 30, stagger: 0.1, duration: 1.1 }, '<0.3')
-      .from('.booking', { autoAlpha: 0, y: 40, duration: 1.1 }, '<0.2')
+    tl.from('.hero__eyebrow, .hero__ctas', { autoAlpha: 0, y: 30, stagger: 0.1, duration: 1.1 }, '<0.35')
       .from('.header', { autoAlpha: 0, y: -20, duration: 1 }, '<');
+    // Slow, endless 'breathing' zoom keeps the video feeling alive
+    tl.to('.hero__video', { scale: 1.07, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>-0.4');
   }
 
   /* ---------- Scroll-driven animations ---------- */
   function setupScrollAnimations() {
-    if (reduceMotion) { initCounters(true); return; }
+    if (reduceMotion) { initCounters(true); runEnhancements(); return; }
 
     // Hero parallax on scroll-out
     gsap.to('.hero__content', {
@@ -128,6 +132,11 @@
     });
     gsap.to('.hero__media', {
       yPercent: 18, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    // Hero video shrinks into a rounded frame as you scroll away
+    gsap.fromTo('.hero__media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, {
+      clipPath: 'inset(0% 4% 10% 4% round 36px)', ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
@@ -216,7 +225,7 @@
       var ovalStart = portrait ? 'ellipse(42% 27% at 50% 50%)' : 'ellipse(30% 36% at 50% 50%)';
       oval.style.clipPath = ovalStart;
       ovalTl.fromTo(oval, { clipPath: ovalStart }, { clipPath: 'ellipse(76% 76% at 50% 50%)', ease: 'none', duration: 1 })
-        .fromTo(oval.querySelector('img'), { scale: 1.35 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+        .fromTo(oval.querySelector('img, video'), { scale: 1.35 }, { scale: 1, ease: 'none', duration: 1 }, 0)
         .from('.oval__content > *', { autoAlpha: 0, y: 50, stagger: 0.08, duration: 0.35, ease: 'power2.out' }, 0.45);
     }
 
@@ -245,6 +254,14 @@
 
     // Recalculate once images have loaded
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    runEnhancements();
+  }
+
+  /* ---------- Hand over to enhance.js (v2 sections) ---------- */
+  window.RDM = { lenis: lenis, openWhatsApp: openWhatsApp, scrollToTarget: scrollToTarget, reduceMotion: reduceMotion, ready: false };
+  function runEnhancements() {
+    window.RDM.ready = true;
+    if (typeof window.RDMAnimate === 'function') window.RDMAnimate(window.RDM);
   }
 
   /* ---------- Marquee that speeds up with scroll velocity ---------- */

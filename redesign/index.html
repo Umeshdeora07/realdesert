@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero-thar-dusk-poster.webp">
+  <link rel="preload" as="image" href="assets/img/hero-camels-poster.webp">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -91,6 +91,8 @@
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
 <!-- Header -->
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
 <header class="header" data-header>
   <div class="header__inner">
     <div class="header__left">
@@ -161,20 +163,25 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="top">
     <div class="hero__media">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-thar-dusk-poster.webp" aria-hidden="true">
-        <source src="assets/video/hero-thar-dusk.mp4" type="video/mp4">
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-camels-poster.webp" aria-hidden="true">
+        <source src="assets/video/hero-camels.mp4" type="video/mp4">
       </video>
       <div class="hero__shade"></div>
     </div>
     <div class="hero__content container">
       <p class="eyebrow hero__eyebrow">Jaisalmer &middot; Thar Desert &middot; 25+ years</p>
       <h1 class="hero__title" data-hero-title>The real Thar.<br><em>Not a tourist show.</em></h1>
-      <p class="hero__lead">Camel safaris on quiet, offbeat routes, nights under the stars and village life, led by Sawai Dan, a desert man from a generational camel family.</p>
       <div class="hero__ctas">
         <a class="btn btn--accent" href="#safaris" data-magnetic>Explore safaris <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost-light" href="https://wa.me/918769424955?text=Hi%20Sawai%20Dan%2C%20I%27d%20like%20to%20plan%20a%20desert%20safari." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp Sawai Dan</a>
       </div>
     </div>
+
+    <a class="hero__scroll" href="#intro" aria-label="Scroll to content"><span></span></a>
+  </section>
+
+  <!-- ===================== QUICK BOOKING ===================== -->
+  <section class="quickbook" aria-label="Quick availability check">
 
     <form class="booking" data-booking aria-label="Quick availability check">
       <label class="booking__field">
@@ -201,8 +208,6 @@
       </label>
       <button class="btn btn--accent booking__submit" type="submit">Check availability</button>
     </form>
-
-    <a class="hero__scroll" href="#intro" aria-label="Scroll to content"><span></span></a>
   </section>
 
   <!-- ===================== TRUST BAR ===================== -->
@@ -235,11 +240,17 @@
 
   <!-- ===================== INTRO ===================== -->
   <section class="intro section" id="intro">
+    <div class="intro__floats" aria-hidden="true">
+      <figure class="float float--1" data-float="22"><img src="assets/img/ph-camel-decorated.webp" alt="" width="1400" height="933" loading="lazy"></figure>
+      <figure class="float float--2" data-float="-16"><img src="assets/img/ph-fort-birds.webp" alt="" width="1400" height="1050" loading="lazy"></figure>
+      <figure class="float float--3" data-float="-26"><img src="assets/img/ph-haveli-street.webp" alt="" width="1000" height="1333" loading="lazy"></figure>
+      <figure class="float float--4" data-float="18"><img src="assets/img/ph-camels-resting.webp" alt="" width="1600" height="1066" loading="lazy"></figure>
+    </div>
     <div class="container container--narrow intro__inner">
       <img class="intro__mark" src="assets/img/logo.webp" alt="" width="64" height="64" loading="lazy" data-fade>
       <p class="eyebrow" data-fade>Jaisalmer, the Golden City</p>
       <h2 class="h2" data-split>Where the city ends,<br><em>the real desert begins</em></h2>
-      <p class="intro__text" data-words>Jaisalmer rises from the Thar Desert in western Rajasthan, crowned by Sonar Quila, the Golden Fort, one of the world&rsquo;s few living forts. Beyond its honey-coloured walls lie quiet dunes, desert villages and skies full of stars. We take you there, away from the crowded dune points and rushed itineraries.</p>
+      <p class="intro__text" data-words>Jaisalmer rises from the Thar in western Rajasthan, crowned by Sonar Quila, one of the world&rsquo;s few living forts. Beyond its golden walls lie quiet dunes, desert villages and skies full of stars. We take you there.</p>
     </div>
   </section>
 
@@ -331,6 +342,101 @@
   </section>
 
   <!-- ===================== SAFARI PACKAGES ===================== -->
+  <!-- ===================== JOURNEY (pinned horizontal timeline) ===================== -->
+  <section class="journey" id="journey" aria-label="A night in the Thar, hour by hour">
+    <div class="journey__pin">
+      <div class="journey__sky" aria-hidden="true">
+        <span class="journey__stars"></span>
+        <span class="journey__sun"></span>
+        <span class="journey__moon"></span>
+      </div>
+      <div class="journey__head container">
+        <div>
+          <p class="eyebrow journey__eyebrow">Overnight camel safari &middot; hour by hour</p>
+          <h2 class="h2 journey__title">A night <em>in the Thar</em></h2>
+        </div>
+        <p class="journey__clock" aria-hidden="true"><span data-journey-time>2:00 pm</span></p>
+      </div>
+      <div class="journey__track" data-journey-track>
+        <article class="stop" data-time="2:00 pm" data-sky="day">
+          <figure class="stop__media"><img src="assets/img/ph-fort-ramparts.webp" alt="Sandstone ramparts of Jaisalmer Fort above the old city" width="1400" height="1050" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>01</span> 2:00 pm</p>
+            <h3 class="stop__title">Pickup in the Golden City</h3>
+            <p class="stop__desc">We collect you from your hotel and drive out past the honey-coloured walls of Jaisalmer, into the open Thar.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="3:30 pm" data-sky="day">
+          <figure class="stop__media"><img src="assets/img/pkg-luxury-camping-village.webp" alt="A village elder in a red turban explaining life in a desert village" width="766" height="455" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>02</span> 3:30 pm</p>
+            <h3 class="stop__title">Desert villages</h3>
+            <p class="stop__desc">Stop at a Thar village on the way: mud houses, desert families and a cup of chai, the way people really live here.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="4:30 pm" data-sky="gold">
+          <figure class="stop__media"><img src="assets/img/ph-riders-pov.webp" alt="Travellers riding camels in a line across golden dunes" width="1600" height="1066" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>03</span> 4:30 pm</p>
+            <h3 class="stop__title">Meet your camel</h3>
+            <p class="stop__desc">Climb on and ride out with your cameleer onto quiet dunes, far from the jeeps and the crowds.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="6:15 pm" data-sky="sunset">
+          <figure class="stop__media"><img src="assets/img/ph-rider-sunset.webp" alt="A camel rider and guide silhouetted against an orange sunset" width="2000" height="1324" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>04</span> 6:15 pm</p>
+            <h3 class="stop__title">Sunset from your own dune</h3>
+            <p class="stop__desc">The sun sinks into the Thar and the sand turns from gold to rose. No loudspeakers, just the wind.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="7:30 pm" data-sky="dusk">
+          <figure class="stop__media"><img src="assets/img/pkg-cultural-night.webp" alt="Rajasthani folk musicians performing in the desert at night" width="766" height="455" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>05</span> 7:30 pm</p>
+            <h3 class="stop__title">Folk music &amp; dinner</h3>
+            <p class="stop__desc">Rajasthani folk musicians play by the fire while a home-style dinner is cooked under the open sky.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="10:00 pm" data-sky="night">
+          <figure class="stop__media"><video class="stop__video" muted loop playsinline preload="none" poster="assets/img/night-sky-poster.webp" data-lazy-video aria-label="Milky Way over the desert at night"><source data-src="assets/video/night-sky.mp4" type="video/mp4"></video></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>06</span> 10:00 pm</p>
+            <h3 class="stop__title">A bed under a billion stars</h3>
+            <p class="stop__desc">Sleep out on the dunes with no city lights for miles, or in camp if you prefer. Count shooting stars until you drift off.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="6:30 am" data-sky="dawn">
+          <figure class="stop__media"><img src="assets/img/ph-dunes-sunset.webp" alt="First light over rolling sand dunes in the Thar" width="2000" height="1008" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>07</span> 6:30 am</p>
+            <h3 class="stop__title">Sunrise &amp; chai</h3>
+            <p class="stop__desc">Wake as the first light rolls over the dunes, with hot chai and a slow desert breakfast.</p>
+          </div>
+        </article>
+        <article class="stop" data-time="11:00 am" data-sky="morning">
+          <figure class="stop__media"><img src="assets/img/ph-camels-resting.webp" alt="Three decorated camels resting on the sand" width="1600" height="1066" loading="lazy"></figure>
+          <div class="stop__text">
+            <p class="stop__time"><span>08</span> 11:00 am</p>
+            <h3 class="stop__title">Back in Jaisalmer</h3>
+            <p class="stop__desc">Say goodbye to the camels and ride back to your hotel by 11 am, sandy, happy and a little quieter.</p>
+          </div>
+        </article>
+        <article class="stop stop--cta" data-time="11:00 am" data-sky="morning">
+          <div class="stop__text">
+            <p class="stop__time">Your turn</p>
+            <h3 class="stop__title">Ready for your <em>own night</em> in the Thar?</h3>
+            <div class="stop__ctas">
+              <a class="btn btn--accent" href="#safaris" data-magnetic>See all safaris <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--outline" href="https://wa.me/918769424955?text=Hi%20Sawai%20Dan%2C%20I%27d%20like%20to%20book%20an%20overnight%20camel%20safari." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="journey__bar" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
   <section class="packages section" id="safaris">
     <div class="container">
       <div class="section-head">
@@ -455,11 +561,68 @@
     </div>
   </section>
 
+  <!-- ===================== SAFARI FINDER ===================== -->
+  <section class="finder section" id="finder">
+    <div class="container finder__grid">
+      <div class="finder__intro">
+        <p class="eyebrow" data-fade>Safari finder</p>
+        <h2 class="h2" data-split>Not sure which one? <em>Three quick questions.</em></h2>
+        <p class="finder__lead" data-fade>Tell us how much time you have and what you love, and we&rsquo;ll suggest the right safari. Sawai Dan can tailor any of them on WhatsApp.</p>
+      </div>
+      <div class="finder__box" data-finder>
+        <div class="finder__bar" aria-hidden="true"><span data-finder-bar></span></div>
+        <div class="finder__step is-active" data-step="0">
+          <p class="finder__q"><span>01 / 03</span> How much time do you have in the desert?</p>
+          <div class="finder__opts">
+            <button type="button" data-k="time" data-v="hours">A few hours<small>sunset &amp; back</small></button>
+            <button type="button" data-k="time" data-v="day">A full day<small>no overnight</small></button>
+            <button type="button" data-k="time" data-v="night">One night<small>sleep in the desert</small></button>
+            <button type="button" data-k="time" data-v="two">Two nights<small>go deep</small></button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="1" hidden>
+          <p class="finder__q"><span>02 / 03</span> Who&rsquo;s coming along?</p>
+          <div class="finder__opts">
+            <button type="button" data-k="who" data-v="a couple">Just us two<small>couple</small></button>
+            <button type="button" data-k="who" data-v="a family">Family<small>with kids or parents</small></button>
+            <button type="button" data-k="who" data-v="a group of friends">Friends<small>a small group</small></button>
+            <button type="button" data-k="who" data-v="a solo traveller">Only me<small>solo</small></button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="2" hidden>
+          <p class="finder__q"><span>03 / 03</span> What matters most to you?</p>
+          <div class="finder__opts">
+            <button type="button" data-k="vibe" data-v="comfort">Comfort<small>luxury camp</small></button>
+            <button type="button" data-k="vibe" data-v="culture">Culture<small>villages &amp; folk music</small></button>
+            <button type="button" data-k="vibe" data-v="adventure">Adventure<small>camels &amp; stars</small></button>
+            <button type="button" data-k="vibe" data-v="value">Best value<small>keep it simple</small></button>
+          </div>
+        </div>
+        <div class="finder__result" data-step="3" hidden aria-live="polite">
+          <p class="finder__q"><span>Our suggestion</span></p>
+          <div class="finder__pick">
+            <img data-finder-img src="assets/img/pkg-overnight-camel.webp" alt="" width="766" height="455">
+            <div>
+              <p class="card__meta" data-finder-meta></p>
+              <h3 class="finder__name" data-finder-name></h3>
+              <p class="price" data-finder-price></p>
+            </div>
+          </div>
+          <div class="finder__actions">
+            <button type="button" class="btn btn--accent" data-finder-wa><svg class="icon"><use href="#i-wa"/></svg> Ask Sawai Dan</button>
+            <a class="btn btn--outline" data-finder-link href="#safaris">See details</a>
+            <button type="button" class="finder__restart" data-finder-restart>Start again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== OVAL REVEAL ===================== -->
   <section class="oval" aria-label="Non-touristic routes">
     <div class="oval__pin">
       <div class="oval__media" data-oval>
-        <img src="assets/img/hero-silhouette.webp" alt="Camel and travellers silhouetted on a dune against the setting sun" width="1760" height="840" loading="lazy">
+        <video class="oval__video" muted loop playsinline preload="none" poster="assets/img/night-sky-poster.webp" data-lazy-video aria-hidden="true"><source data-src="assets/video/night-sky.mp4" type="video/mp4"></video>
         <div class="oval__shade"></div>
       </div>
       <div class="oval__content container container--narrow">
@@ -467,6 +630,32 @@
         <h2 class="h1 oval__title">Silence, stars <em>&amp; sand</em></h2>
         <p class="oval__text">We skip the crowded Sam dune rush and take you into peaceful, untouched desert, where the only sounds are camel bells and the wind.</p>
         <a class="btn btn--light" href="https://www.realdesertmansafarijaisalmer.com/private-non-touristic-desert-safari-jaisalmer" data-magnetic>Private safaris</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPARE ===================== -->
+  <section class="compare section" id="compare">
+    <div class="container compare__grid">
+      <div class="compare__text">
+        <p class="eyebrow" data-fade>Why &ldquo;real&rdquo; desert</p>
+        <h2 class="h2" data-split>Tourist dune point, <em>or the real Thar?</em></h2>
+        <p data-fade>Most safaris end at the same busy dunes at sunset, with jeeps, crowds and loudspeakers. We go the other way.</p>
+        <ul class="compare__list" data-stagger>
+          <li>Quiet, untouched dunes away from jeeps and crowds</li>
+          <li>Led by a desert man from a generational camel family</li>
+          <li>Real village life and folk music, not a staged show</li>
+          <li>Nights under the stars, not under floodlights</li>
+        </ul>
+        <p class="compare__hint" data-fade><svg class="icon"><use href="#i-arrow"/></svg> Drag the photo to compare</p>
+      </div>
+      <div class="compare__frame" data-compare data-cursor="Drag" style="--pos:50%">
+        <img class="compare__img" src="assets/img/ph-caravan-dune.webp" alt="A cameleer and camel alone on an empty dune in the Thar" width="1100" height="1375" loading="lazy">
+        <div class="compare__before"><img class="compare__img" src="assets/img/ph-tourist-point.webp" alt="Crowds, jeeps and camels at a busy tourist dune point at sunset" width="720" height="900" loading="lazy"></div>
+        <span class="compare__label compare__label--l">Tourist dune point</span>
+        <span class="compare__label compare__label--r">With Real Desert Man</span>
+        <span class="compare__handle" aria-hidden="true"><svg class="icon icon--flip"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span>
+        <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare a tourist dune point with the real desert">
       </div>
     </div>
   </section>
@@ -790,5 +979,6 @@
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/vendor/lenis.min.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/enhance.js"></script>
 </body>
 </html>
