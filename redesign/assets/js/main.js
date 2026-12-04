@@ -18,7 +18,31 @@
 
   /* ---------- WhatsApp helper ---------- */
   function openWhatsApp(text) {
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    try { window.open(url, '_blank', 'noopener'); } catch (e) { /* pop-ups blocked */ }
+    showToast(url);
+  }
+
+  /* Fallback link in case the browser blocks the WhatsApp pop-up */
+  var toastTimer = null;
+  function showToast(url) {
+    var t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.innerHTML = '';
+    var msg = document.createElement('span');
+    msg.textContent = 'Your message is ready. ';
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Open WhatsApp';
+    t.appendChild(msg); t.appendChild(a);
+    t.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 9000);
   }
 
   /* ---------- Failsafe: never leave the loader on screen ---------- */

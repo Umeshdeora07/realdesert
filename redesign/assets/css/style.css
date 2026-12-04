@@ -593,6 +593,19 @@ p .link { text-transform: none; letter-spacing: 0; font-size: inherit; font-weig
 .float-wa .icon { width: 28px; height: 28px; }
 .actionbar { display: none; }
 
+/* ---------- Toast (WhatsApp fallback link) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 600;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--night); color: var(--cream); border-radius: 999px;
+  padding: 14px 24px; font-size: 15px; box-shadow: 0 14px 40px rgba(0,0,0,.25);
+  transition: opacity .4s var(--ease-out), transform .6s var(--ease-out);
+  max-width: calc(100% - 32px); text-align: center;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: var(--gold); font-weight: 500; border-bottom: 1px solid currentColor; }
+@media (max-width: 640px) { .toast { bottom: 76px; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .header__nav, .header__wa span { display: none; }
