@@ -15,7 +15,10 @@ This is a **copy** of the homepage, redesigned. The live website
 
 ## Version 3 (latest): what's new
 
-**Online preview link:** https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 3)
+**Online preview links** (the same page, use either one):
+
+- https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 3)
+- https://raw.githack.com/Umeshdeora07/realdesert/201ae981d409fd194ce53c7b392f0bf1aa6a73e8/redesign/preview.html
 
 | What | Details |
 |---|---|
