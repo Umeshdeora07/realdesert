@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero-camels-poster.webp">
+  <link rel="preload" as="image" href="assets/img/hero/fort-poster.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/fort-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -50,7 +51,7 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-intro');</script>
 </head>
 <body>
 
@@ -77,15 +78,6 @@
 </svg>
 
 <a class="skip-link" href="#main">Skip to content</a>
-
-<!-- Preloader -->
-<div class="loader" aria-hidden="true">
-  <div class="loader__inner">
-    <img class="loader__logo" src="assets/img/logo.webp" alt="" width="96" height="96">
-    <p class="loader__word">Real Desert Man</p>
-    <span class="loader__bar"><span></span></span>
-  </div>
-</div>
 
 <!-- Custom cursor (desktop only) -->
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
@@ -161,22 +153,76 @@
 <main id="main">
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="top">
-    <div class="hero__media">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-camels-poster.webp" aria-hidden="true">
-        <source src="assets/video/hero-camels.mp4" type="video/mp4">
-      </video>
+  <section class="hero is-intro" id="top" data-hero>
+    <div class="hero__media" data-hero-media>
+      <div class="film" data-film>
+        <div class="film__shot is-active" data-shot data-name="Jaisalmer Fort, the Golden Fort" data-life="8" data-focus="0.5,0.5" data-haze="0">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero/fort-poster-m.webp">
+            <img src="assets/img/hero/fort-poster.webp" alt="Aerial view of Jaisalmer Fort, the Golden Fort, rising above the old city" width="1920" height="1080" fetchpriority="high">
+          </picture>
+          <video muted loop playsinline preload="none" data-src="assets/video/hero-fort.mp4" data-src-portrait="assets/video/hero-fort-portrait.mp4" aria-hidden="true"></video>
+        </div>
+        <div class="film__shot" data-shot data-name="Painted camels of the Thar" data-focus="0.7,0.55" data-focus-m="0.36,0.5" data-haze="1">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/camel-m.webp">
+            <img data-srcset="assets/img/hero/camel-1600.webp 1600w, assets/img/hero/camel-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/camel-1600.webp" alt="A camel in a bright Rajasthani saddle cloth walking over golden dunes" width="2560" height="1440" decoding="async">
+          </picture>
+        </div>
+        <div class="film__shot" data-shot data-name="Golden dunes, far from the crowds" data-focus="0.5,0.6" data-haze="1">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/dunes-m.webp">
+            <img data-srcset="assets/img/hero/dunes-1600.webp 1600w, assets/img/hero/dunes-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/dunes-1600.webp" alt="A camel caravan crossing wide golden sand dunes" width="2560" height="1440" decoding="async">
+          </picture>
+        </div>
+        <div class="film__shot" data-shot data-name="Sunset rides" data-focus="0.6,0.5" data-haze="0.6">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/sunset-m.webp">
+            <img data-srcset="assets/img/hero/sunset-1600.webp 1600w, assets/img/hero/sunset-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/sunset-1600.webp" alt="Camels and a cameleer in silhouette against a red desert sunset" width="2560" height="1440" decoding="async">
+          </picture>
+        </div>
+        <div class="film__shot" data-shot data-name="The Golden City by night" data-focus="0.45,0.6" data-haze="0">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/fortnight-m.webp">
+            <img data-srcset="assets/img/hero/fortnight-1600.webp 1600w, assets/img/hero/fortnight-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/fortnight-1600.webp" alt="The lit walls of Jaisalmer Fort under a sky full of stars" width="2560" height="1440" decoding="async">
+          </picture>
+        </div>
+        <div class="film__shot" data-shot data-name="A billion stars over the dunes" data-focus="0.5,0.5" data-haze="0">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/stars-m.webp">
+            <img data-srcset="assets/img/hero/stars-1600.webp 1600w, assets/img/hero/stars-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/stars-1600.webp" alt="The Milky Way above camels resting on the dunes at night" width="2560" height="1440" decoding="async">
+          </picture>
+        </div>
+        <canvas class="film__gl" data-film-gl aria-hidden="true"></canvas>
+      </div>
+      <canvas class="hero__dust" data-dust aria-hidden="true"></canvas>
       <div class="hero__shade"></div>
+      <div class="hero-stack" data-stack aria-hidden="true">
+        <img src="assets/img/hero/stack-1.webp" alt="" width="640" height="928">
+        <img src="assets/img/hero/stack-2.webp" alt="" width="640" height="928">
+        <img src="assets/img/hero/stack-3.webp" alt="" width="640" height="928">
+        <img src="assets/img/hero/stack-4.webp" alt="" width="640" height="928">
+        <img src="assets/img/hero/stack-5.webp" alt="" width="640" height="927">
+      </div>
+    </div>
+    <svg class="hero-arch" data-arch aria-hidden="true" focusable="false"><path class="hero-arch__outer" data-arch-outer/><path class="hero-arch__inner" data-arch-inner/><circle class="hero-arch__finial" data-arch-finial r="3"/></svg>
+    <div class="hero-intro" data-intro aria-hidden="true">
+      <p class="hero-intro__brand" data-intro-fade><span class="hero-intro__name">Real Desert Man</span><span class="hero-intro__sub">Camel Safari &middot; Jaisalmer, Rajasthan</span></p>
+      <p class="hero-intro__line" data-intro-fade>The Golden City is waking up</p>
+      <p class="hero-intro__count" data-intro-fade><span data-intro-count>0</span><small>%</small></p>
     </div>
     <div class="hero__content container">
       <p class="eyebrow hero__eyebrow">Jaisalmer &middot; Thar Desert &middot; 25+ years</p>
       <h1 class="hero__title" data-hero-title>The real Thar.<br><em>Not a tourist show.</em></h1>
       <div class="hero__ctas">
-        <a class="btn btn--accent" href="#safaris" data-magnetic>Explore safaris <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--gold" href="#safaris" data-magnetic>Explore safaris <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost-light" href="https://wa.me/918769424955?text=Hi%20Sawai%20Dan%2C%20I%27d%20like%20to%20plan%20a%20desert%20safari." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp Sawai Dan</a>
       </div>
     </div>
-
+    <div class="hero__bar container">
+      <p class="hero__clock" data-clock></p>
+      <div class="film__ui" data-film-ui></div>
+    </div>
     <a class="hero__scroll" href="#intro" aria-label="Scroll to content"><span></span></a>
   </section>
 
@@ -306,22 +352,22 @@
     <div class="xp__viewport" data-xp data-cursor="Drag">
       <div class="xp__track">
         <article class="xp__slide" aria-label="1 of 5">
-          <div class="xp__media"><img src="assets/img/tour-jaisalmer-city-desert.webp" alt="Two travellers riding decorated camels across a sand dune" width="766" height="455" loading="lazy" draggable="false"></div>
+          <div class="xp__media"><img src="assets/img/xp-ride.webp" alt="A cameleer leading a camel across the Thar dunes at sunset" width="1800" height="1069" loading="lazy" draggable="false"></div>
           <h3 class="xp__word">Ride</h3>
           <div class="xp__caption"><p>Camel trails through quiet dunes, with a camel man who knows every ridge.</p><a href="#safaris" class="link">See camel safaris</a></div>
         </article>
         <article class="xp__slide" aria-label="2 of 5">
-          <div class="xp__media"><img src="assets/img/pkg-luxury-overnight.webp" alt="A traveller by a campfire on the dunes at night" width="766" height="455" loading="lazy" draggable="false"></div>
+          <div class="xp__media"><img src="assets/img/xp-camp.webp" alt="White tents and a campfire among the desert dunes" width="1800" height="1069" loading="lazy" draggable="false"></div>
           <h3 class="xp__word">Camp</h3>
           <div class="xp__caption"><p>Swiss tents or a bed on the open sand, a crackling fire and a sky full of stars.</p><a href="https://www.realdesertmansafarijaisalmer.com/packages/desert-camping-in-jaisalmer" class="link">Desert camping</a></div>
         </article>
         <article class="xp__slide" aria-label="3 of 5">
-          <div class="xp__media"><img src="assets/img/pkg-cultural-night.webp" alt="Rajasthani folk musicians performing at night in the desert camp" width="766" height="455" loading="lazy" draggable="false"></div>
+          <div class="xp__media"><img src="assets/img/xp-celebrate.webp" alt="A Rajasthani musician in a saffron turban playing a flute" width="1800" height="1069" loading="lazy" draggable="false"></div>
           <h3 class="xp__word">Celebrate</h3>
           <div class="xp__caption"><p>Folk music and dance the way the villages do it, followed by a Rajasthani dinner.</p><a href="https://www.realdesertmansafarijaisalmer.com/adventure-night-with-cultural-show" class="link">Cultural nights</a></div>
         </article>
         <article class="xp__slide" aria-label="4 of 5">
-          <div class="xp__media"><img src="assets/img/pkg-adventure-village.webp" alt="Sandstone ruins of an abandoned desert village" width="766" height="455" loading="lazy" draggable="false"></div>
+          <div class="xp__media"><img src="assets/img/xp-explore.webp" alt="Sandstone houses and temple of the abandoned village of Kuldhara" width="1800" height="1069" loading="lazy" draggable="false"></div>
           <h3 class="xp__word">Explore</h3>
           <div class="xp__caption"><p>Desert villages, abandoned Kuldhara and the people who still call the Thar home.</p><a href="https://www.realdesertmansafarijaisalmer.com/real-desert-adventure-safari-with-village-tour" class="link">Village tours</a></div>
         </article>
@@ -359,7 +405,7 @@
       </div>
       <div class="journey__track" data-journey-track>
         <article class="stop" data-time="2:00 pm" data-sky="day">
-          <figure class="stop__media"><img src="assets/img/ph-fort-ramparts.webp" alt="Sandstone ramparts of Jaisalmer Fort above the old city" width="1400" height="1050" loading="lazy"></figure>
+          <figure class="stop__media"><video class="stop__video" muted loop playsinline preload="none" poster="assets/img/fort-bastion-poster.webp" data-lazy-video aria-label="The sandstone bastions of Jaisalmer Fort with its flag flying"><source data-src="assets/video/fort-bastion.mp4" type="video/mp4"></video></figure>
           <div class="stop__text">
             <p class="stop__time"><span>01</span> 2:00 pm</p>
             <h3 class="stop__title">Pickup in the Golden City</h3>
@@ -367,7 +413,7 @@
           </div>
         </article>
         <article class="stop" data-time="3:30 pm" data-sky="day">
-          <figure class="stop__media"><img src="assets/img/pkg-luxury-camping-village.webp" alt="A village elder in a red turban explaining life in a desert village" width="766" height="455" loading="lazy"></figure>
+          <figure class="stop__media"><img src="assets/img/j-elder.webp" alt="An elder in a red turban and shawl in a desert village" width="1400" height="1120" loading="lazy"></figure>
           <div class="stop__text">
             <p class="stop__time"><span>02</span> 3:30 pm</p>
             <h3 class="stop__title">Desert villages</h3>
@@ -391,7 +437,7 @@
           </div>
         </article>
         <article class="stop" data-time="7:30 pm" data-sky="dusk">
-          <figure class="stop__media"><img src="assets/img/pkg-cultural-night.webp" alt="Rajasthani folk musicians performing in the desert at night" width="766" height="455" loading="lazy"></figure>
+          <figure class="stop__media"><img src="assets/img/j-music.webp" alt="A Rajasthani folk musician in a red turban playing the ravanhatta" width="1400" height="1120" loading="lazy"></figure>
           <div class="stop__text">
             <p class="stop__time"><span>05</span> 7:30 pm</p>
             <h3 class="stop__title">Folk music &amp; dinner</h3>
@@ -622,7 +668,7 @@
   <section class="oval" aria-label="Non-touristic routes">
     <div class="oval__pin">
       <div class="oval__media" data-oval>
-        <video class="oval__video" muted loop playsinline preload="none" poster="assets/img/night-sky-poster.webp" data-lazy-video aria-hidden="true"><source data-src="assets/video/night-sky.mp4" type="video/mp4"></video>
+        <img src="assets/img/oval-stars.webp" alt="" width="2560" height="1709" loading="lazy">
         <div class="oval__shade"></div>
       </div>
       <div class="oval__content container container--narrow">
@@ -651,7 +697,7 @@
       </div>
       <div class="compare__frame" data-compare data-cursor="Drag" style="--pos:50%">
         <img class="compare__img" src="assets/img/ph-caravan-dune.webp" alt="A cameleer and camel alone on an empty dune in the Thar" width="1100" height="1375" loading="lazy">
-        <div class="compare__before"><img class="compare__img" src="assets/img/ph-tourist-point.webp" alt="Crowds, jeeps and camels at a busy tourist dune point at sunset" width="720" height="900" loading="lazy"></div>
+        <div class="compare__before"><img class="compare__img" src="assets/img/ph-tourist-point.webp" alt="Crowds, jeeps and camels at a busy tourist dune point at sunset" width="1100" height="1375" loading="lazy"></div>
         <span class="compare__label compare__label--l">Tourist dune point</span>
         <span class="compare__label compare__label--r">With Real Desert Man</span>
         <span class="compare__handle" aria-hidden="true"><svg class="icon icon--flip"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span>
@@ -866,7 +912,7 @@
 
   <!-- ===================== ENQUIRY ===================== -->
   <section class="enquire" id="enquire">
-    <div class="enquire__bg"><img src="assets/img/pkg-overnight-camel.webp" alt="" width="766" height="455" loading="lazy" data-parallax="7"></div>
+    <div class="enquire__bg"><img src="assets/img/enquire-dusk.webp" alt="" width="2400" height="1600" loading="lazy" data-parallax="7"></div>
     <div class="container enquire__grid">
       <div class="enquire__copy">
         <p class="eyebrow eyebrow--light" data-fade>Plan your trip</p>
@@ -978,6 +1024,7 @@
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/hero.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/enhance.js"></script>
 </body>

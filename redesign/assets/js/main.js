@@ -45,12 +45,19 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 9000);
   }
 
-  /* ---------- Failsafe: never leave the loader on screen ---------- */
-  var loader = $('.loader');
-  function hideLoaderNow() { if (loader) { loader.style.display = 'none'; } }
-  var loaderFailsafe = setTimeout(hideLoaderNow, 5000);
+  /* ---------- Failsafe: never leave the intro on screen ---------- */
+  var heroApi = null;
+  function endIntroNow() {
+    if (heroApi) { try { heroApi.skipIntro(); } catch (e) { /* fall through */ } }
+    doc.classList.remove('is-intro');
+    var h = $('.hero');
+    if (h) h.classList.remove('is-intro');
+    var m = $('.hero__media');
+    if (m) { m.style.clipPath = ''; m.style.webkitClipPath = ''; }
+  }
+  var loaderFailsafe = setTimeout(endIntroNow, 9000);
 
-  if (!hasGSAP) { hideLoaderNow(); initBasics(null); return; }
+  if (!hasGSAP) { endIntroNow(); initBasics(null); return; }
 
   var gsap = window.gsap;
   var ScrollTrigger = window.ScrollTrigger;
@@ -78,47 +85,48 @@
 
   initBasics(lenis);
 
-  /* ---------- Wait for fonts, then build split-text animations ---------- */
+  /* ---------- Intro: the royal arch opens onto the hero film (hero.js) ---------- */
   var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-  var minDelay = new Promise(function (r) { setTimeout(r, reduceMotion ? 0 : 900); });
-  var pageLoaded = new Promise(function (r) {
-    if (document.readyState === 'complete') r(); else window.addEventListener('load', r, { once: true });
-  });
-  var loadTimeout = new Promise(function (r) { setTimeout(r, 3500); });
+  var fontsTimeout = new Promise(function (r) { setTimeout(r, 2500); });
+  heroApi = window.RDMHero ? window.RDMHero.create({ lenis: lenis, onDone: heroScrollEffects }) : null;
+  var heroReady = heroApi ? heroApi.ready : Promise.resolve();
 
-  // Loader bar fills while we wait
-  var bar = $('.loader__bar span');
-  if (bar && !reduceMotion) gsap.to(bar, { scaleX: 0.85, duration: 2.4, ease: 'power2.out' });
-  if (!reduceMotion) gsap.from('.loader__logo, .loader__word', { autoAlpha: 0, y: 16, stagger: 0.12, duration: 1, delay: 0.1 });
-
-  Promise.all([fontsReady, minDelay, Promise.race([pageLoaded, loadTimeout])]).then(function () {
+  Promise.all([Promise.race([fontsReady, fontsTimeout]), heroReady]).then(function () {
     clearTimeout(loaderFailsafe);
-    if (reduceMotion) { hideLoaderNow(); setupScrollAnimations(); return; }
-    var tl = gsap.timeline();
-    tl.to(bar, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' })
-      .to('.loader__inner', { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power2.in' }, '+=0.05')
-      .to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, '-=0.1')
-      .set(loader, { display: 'none' });
+    if (reduceMotion || !heroApi) { endIntroNow(); setupScrollAnimations(); heroScrollEffects(); return; }
+    var tl = heroApi.playIntro();
     heroIntro(tl);
     setupScrollAnimations();
   });
 
-  /* ---------- Hero entrance ---------- */
+  /* ---------- Hero text entrance, timed to the arch opening ---------- */
   function heroIntro(tl) {
     var title = $('[data-hero-title]');
-    var startAt = '-=0.95';
-    // The video opens like a window while the loader wipes away
-    tl.fromTo('.hero__media', { clipPath: 'inset(16% 24% 16% 24% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.9, ease: 'expo.inOut', clearProps: 'clipPath' }, startAt)
-      .fromTo('.hero__video', { scale: 1.45 }, { scale: 1, duration: 2.6, ease: 'expo.out' }, '<');
+    var at = 'expand+=0.85';
     if (title && window.SplitText) {
       // Letters rise one by one out of a mask, with a slight tilt
       var split = window.SplitText.create(title, { type: 'lines,chars', mask: 'lines', linesClass: 'split-line', charsClass: 'split-char' });
-      tl.from(split.chars, { yPercent: 115, rotate: 7, transformOrigin: '0% 100%', duration: 1.5, stagger: 0.022, ease: 'expo.out' }, '<0.7');
+      gsap.set(split.chars, { yPercent: 115, rotate: 7, transformOrigin: '0% 100%' });
+      gsap.set(title, { visibility: 'visible' });
+      tl.to(split.chars, { yPercent: 0, rotate: 0, duration: 1.5, stagger: 0.022, ease: 'expo.out' }, at);
+    } else if (title) {
+      tl.fromTo(title, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.2 }, at);
     }
-    tl.from('.hero__eyebrow, .hero__ctas', { autoAlpha: 0, y: 30, stagger: 0.1, duration: 1.1 }, '<0.35')
-      .from('.header', { autoAlpha: 0, y: -20, duration: 1 }, '<');
-    // Slow, endless 'breathing' zoom keeps the video feeling alive
-    tl.to('.hero__video', { scale: 1.07, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>-0.4');
+    tl.fromTo('.hero__eyebrow, .hero__ctas', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 1.1 }, at + '+=0.3')
+      .fromTo('.header', { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 1, clearProps: 'transform' }, '<')
+      .fromTo('.hero__bar, .hero__scroll', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 1.1 }, '<0.25');
+  }
+
+  /* ---------- Hero on scroll: the film shrinks into a rounded frame ---------- */
+  var heroScrollDone = false;
+  function heroScrollEffects() {
+    if (heroScrollDone || reduceMotion) return;
+    heroScrollDone = true;
+    gsap.fromTo('.hero__media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, {
+      clipPath: 'inset(0% 4% 10% 4% round 36px)', ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    ScrollTrigger.refresh();
   }
 
   /* ---------- Scroll-driven animations ---------- */
@@ -132,11 +140,6 @@
     });
     gsap.to('.hero__media', {
       yPercent: 18, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-    // Hero video shrinks into a rounded frame as you scroll away
-    gsap.fromTo('.hero__media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, {
-      clipPath: 'inset(0% 4% 10% 4% round 36px)', ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
@@ -324,6 +327,8 @@
       var y = window.pageYOffset;
       var heroH = ($('.hero') || { offsetHeight: 600 }).offsetHeight;
       header.classList.toggle('is-solid', y > heroH - 120);
+      // The hero has its own WhatsApp button; the floating one appears after it
+      document.documentElement.classList.toggle('past-hero', y > heroH * 0.5);
       var goingDown = y > lastY;
       header.classList.toggle('is-hidden', goingDown && y > heroH * 0.6 && !document.body.classList.contains('drawer-open'));
       lastY = y;
@@ -518,7 +523,6 @@
       }, { rootMargin: '200px 0px' });
       io.observe(v);
     });
-    if (reduceMotion) { var hv = $('.hero__video'); if (hv) { hv.removeAttribute('autoplay'); hv.pause(); } }
 
     /* --- Custom cursor + magnetic buttons (desktop) --- */
     if (finePointer && g && !reduceMotion) initCursor(g);

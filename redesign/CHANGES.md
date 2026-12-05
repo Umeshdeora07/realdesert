@@ -3,17 +3,45 @@
 This is a **copy** of the homepage, redesigned. The live website
 (realdesertmansafarijaisalmer.com) has **not** been changed.
 
-- **To view it:** open `preview/real-desert-man-homepage-preview.html` in any browser.
-  It is one file with all photos, videos, styles and animations inside it.
-- **To see the animations without opening it:** watch `preview/animation-walkthrough-desktop.mp4`.
+- **To view it online (best):** open the preview link in "Version 3" below, on a phone or a computer.
+- **To view it offline:** unzip `real-desert-man-redesign-v3.zip` and open `index.html`
+  (`HOW-TO-OPEN.txt` inside explains it). When the page is opened from your computer, the
+  browser blocks the WebGL effects, so the pictures change with a simple wipe instead of the
+  sand wind. Online you see everything.
 - **For your developer:** the clean source files are `index.html`, `assets/css/style.css`,
-  `assets/js/main.js` and the `assets/` folder. Details are at the end of this file.
+  the scripts in `assets/js/` and the rest of the `assets/` folder. Details are at the end of this file.
 
 ---
 
-## Version 2 (latest): what's new
+## Version 3 (latest): what's new
 
-**Online preview link:** https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj
+**Online preview link:** https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 3)
+
+| What | Details |
+|---|---|
+| **Royal opening** | The page opens on a deep royal-indigo screen. A gold Rajput arch, like a jharokha window of the fort, draws itself in thin gold lines. Five desert photos flash inside it while "Real Desert Man" and a counter (0 to 100%) appear. Then the arch opens to full screen onto the Golden Fort. It takes about 6 seconds, a little more on slow internet while the fort video loads. Scrolling or tapping speeds up the end. |
+| **Golden Fort video first** | The first thing guests see is a drone flight over Jaisalmer Fort (Sonar Quila), made from a 4K clip and colour-graded to a warm gold. Phones get their own upright version, so the fort fills the screen. |
+| **Hero film** | After the fort, five sharp full-screen pictures follow like a short film: painted camels, golden dunes, a sunset ride, the Golden City by night and stars over the dunes. Each one moves slowly (zoom and pan), and on a computer the picture follows the mouse a little. |
+| **Sand-wind changes** | Each picture changes to the next with a wave of blowing sand that has a glowing gold edge and small sparkles, instead of a plain fade. The hot air shimmers slightly over the dune pictures, and fine golden dust floats across the screen. |
+| **Live Jaisalmer clock** | Bottom left of the first screen: the time in Jaisalmer right now and today's sunset time (for example "4:05 pm in Jaisalmer · Sunset 5:52 pm"). After dark it shows "Stars out" and the next sunrise. It is calculated for Jaisalmer, so it is right on every day of the year. |
+| **Chapters** | Bottom right: the name of the picture on screen (for example "01 Jaisalmer Fort, the Golden Fort") and six thin gold bars that fill up as the film plays. Click a bar to jump to that picture. |
+| **Colours** | I kept your desert colours (they suit a desert safari best) and added antique gold and a deep royal indigo for the opening and the first screen. The "Explore safaris" and "Book now" buttons are now gold. |
+| **Sharper photos and video everywhere** | New high-resolution photos (up to 2560 px wide, sharp on big and retina screens) in the "A night in the Thar" timeline (village elder at 3:30 pm, folk musician at 7:30 pm), the Ride / Camp / Celebrate / Explore slider and the enquiry background. The "Silence, stars & sand" oval now opens onto a sharp photo of red dunes under the Milky Way instead of the soft night-sky video. A new aerial of the fort (from a 4K clip) plays in the Rajasthan tours band, and a moving clip of the fort walls plays at the 2:00 pm step. Phones load smaller copies, so the page stays fast. |
+| **Kept from version 2** | "A night in the Thar", with the sky changing from afternoon to sunset, night and dawn as you scroll, works exactly as before. |
+| **Cleaner first screen** | The floating WhatsApp button (computers) now appears once you scroll past the first screen, which has its own WhatsApp button. The Call / WhatsApp / Enquire bar (phones) waits until the opening has finished, so it doesn't cover it. |
+
+Tested in Chrome on a computer (1440 px) and a phone size (390 px): no errors. People who switch on "reduce motion" get no opening and calm picture changes. On computers or phones without WebGL, the pictures change with a simple wipe.
+
+### Please also confirm (version 3)
+
+9. **Stock photos and videos:** the hero film and the new photos are free stock photos and videos from Unsplash and Pexels (Jaisalmer, the Thar and desert camels). They are placeholders, and some may not have been taken in Jaisalmer. Your own photos of your camels, camp and guests, at least 2500 px wide, would be better. Send them and I'll fit them in.
+10. **Opening animation:** it plays every time the page loads (about 6 seconds). On the real site I suggest playing it once per visit and skipping it when a guest comes back from another page. Tell me if you agree.
+
+---
+
+## Version 2: what's new
+
+Everything below is still in version 3, except the camel hero video, the old loading screen and the night-sky oval video, which version 3 replaces (see above).
 
 | What | Details |
 |---|---|
@@ -76,8 +104,8 @@ Tested in Chrome on desktop (1440 px) and phone (390 px) sizes: no errors. All l
 
 | Animation | Where |
 |---|---|
-| **Loading screen:** your logo fades in, a thin line fills, then the screen wipes up to show the site | Page load |
-| **Video hero** that slowly settles in, with headline lines sliding up out of a mask | Top of page |
+| **Royal opening (version 3):** a gold Rajput arch draws itself, photos flash inside it and a counter runs to 100%, then the arch opens to full screen onto the fort video | Page load |
+| **Hero film (version 3):** the fort video, then 5 photos that slowly zoom and pan and change with a golden sand-wind effect; the headline letters rise one by one | Top of page |
 | **Smooth scrolling** (the soft, gliding scroll vineyard.co.za uses) | Whole page |
 | **Headline reveals:** every big heading slides up line by line as it comes into view | All sections |
 | **Words light up** one by one as you scroll | Intro paragraph |
@@ -99,7 +127,7 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 
 ## 5. Section by section (old → new)
 
-1. **Hero:** banner slider → full-screen desert video, headline "The real Thar. *Not a tourist show.*", buttons for safaris and WhatsApp, and a **quick booking bar** (date, guests, experience → sends a WhatsApp message).
+1. **Hero:** banner slider → royal arch opening and a full-screen film (Jaisalmer Fort video, then 5 photos), headline "The real Thar. *Not a tourist show.*", buttons for safaris and WhatsApp, a live Jaisalmer clock with today's sunset, and chapter bars. Just below it, a **quick booking bar** (date, guests, experience → sends a WhatsApp message).
 2. **Stats:** 6 numbers, some conflicting → 4 consistent numbers plus 4 badges (Travellers' Choice 2024, Ministry of Tourism, TripAdvisor, Google).
 3. **Intro:** a long paragraph with the eastern/western mistake → a short, corrected introduction.
 4. **Sawai Dan:** kept his own words, with the portrait in an arch frame (like a Rajasthani jharokha), his signature, call/WhatsApp buttons, and Dr. L.D. Charan's note on special privileges for doctors and armed forces.
@@ -117,27 +145,46 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 
 ## 6. Photos and videos used
 
-- **Your own photos** from the current site (logo, Sawai Dan, Dr. Charan, all package, room, tour and car photos, badges and signature), converted to fast-loading WebP. The "night in the Thar" timeline also uses your village, folk-music and camp photos.
-- **Free stock videos** (free for commercial use, no credit required):
-  - Hero montage, from Mixkit (Mixkit Stock Video Free License): "Camels walking in the desert" (mixkit.co clip 4285), "Camels crossing the desert" (7087) and "Caravan of camels crossing the desert" (7320). Colour-graded and joined into one loop.
-  - Night sky (oval and timeline), from Mixkit: "Starry night in the desert" (46119).
-  - Tours band, from Pexels: aerial view of Jaisalmer Fort, pexels.com/video/majestic-aerial-view-of-jaisalmer-fort-india-36767561/
-  - Tourist dune point (compare slider), a still from Pexels video 38991317, "Camel caravan at sunset in Rajasthan desert".
-- **Free photos from Unsplash** (Unsplash License: free for commercial use, credit appreciated but not required). All taken in Jaisalmer or the Thar:
-  - Camel rider at sunset: Sumit Kr Sau (unsplash.com/photos/DmK8oBcHLck)
-  - Riders on the dunes: Oren Yomtov (unsplash.com/photos/FAcfTXBw95s)
-  - Decorated camel: Rishabh dev (unsplash.com/photos/DKLf--tpmA8)
-  - Jaisalmer Fort ramparts: Dario Morandotti (unsplash.com/photos/t7nAmctAYt8)
-  - Dunes at sunset: Arshla Jindal (unsplash.com/photos/5QMujm4KJPA)
-  - Three camels resting: Hardik Moradiya (unsplash.com/photos/2E5b80ReS7A)
-  - Haveli street: ViRaL Patel (unsplash.com/photos/uy3kVWrmRhg)
-  - Fort with birds: jacopo marello (unsplash.com/photos/bOti4ZCWD7A)
-  - Cameleer on an empty dune: Shravan K Acharya (unsplash.com/photos/vFvfgCnrW4A)
-- **Tip:** a 15–20 second video of **your own** camels and camp at sunset would make the hero even more personal. Send one and I'll grade it to match and swap it in.
+- **Your own photos** from the current site (logo, Sawai Dan, Dr. Charan, all package, room, tour and car photos, badges and signature), converted to fast-loading WebP. In version 3 the "night in the Thar" timeline uses sharper stock photos at 3:30 pm and 7:30 pm instead of your village and folk-music photos, which were too small to look sharp at full size. Send larger originals and I'll put yours back.
+- **Free stock videos** (Pexels License and Mixkit Stock Video Free License: free for commercial use, no credit required):
+  - Hero opening shot (computer and phone versions), from Pexels: "Majestic aerial view of Jaisalmer Fort, India", pexels.com/video/majestic-aerial-view-of-jaisalmer-fort-india-36767561/
+  - Rajasthan tours band, from Pexels: "Aerial drone view of Jaisalmer Fort, India", pexels.com/video/aerial-drone-view-of-jaisalmer-fort-india-36767565/
+  - "A night in the Thar", 2:00 pm, from Pexels: "Majestic view of Jaisalmer Fort in daylight", pexels.com/video/majestic-view-of-jaisalmer-fort-in-daylight-37092100/
+  - Tourist dune point (compare slider), a still from Pexels: "Camel caravan at sunset in Rajasthan desert", pexels.com/video/camel-caravan-at-sunset-in-rajasthan-desert-38991317/
+  - "A night in the Thar", 10:00 pm, from Mixkit: "Starry night in the desert" (mixkit.co clip 46119).
+  - All videos are colour-graded to one warm desert look, shortened and compressed for the web, with no sound.
+- **Free photos from Unsplash** (Unsplash License: free for commercial use, credit appreciated but not required). Where no name is given, the photographer is named on the linked page.
+  - Version 3, hero film:
+    - Painted camel on the dunes: Tapish (unsplash.com/photos/Yvx8UI7c2v8); phone version unsplash.com/photos/gmlbgNYUWNQ
+    - Golden dunes with a caravan: Sergey Pesterev (unsplash.com/photos/_VqyrvQi6do); phone version unsplash.com/photos/mlNx7UMQwZQ
+    - Sunset ride: Mehdi El marouazi (unsplash.com/photos/Rm2y2Lmx89o); phone version Bernice Tong (unsplash.com/photos/VPTSmbGba7Q)
+    - The Golden City by night: unsplash.com/photos/Mn-3P_jMAbU
+    - Stars over the dunes: Wolfgang Hasselmann (unsplash.com/photos/p1nUYQmp6-0); phone version unsplash.com/photos/KnEbPy08uQE
+  - Version 3, photos inside the opening arch: unsplash.com/photos/tal4BRRWiwc, RUBENSTEIN REBELLO (unsplash.com/photos/PmUjBP-9e-U), unsplash.com/photos/gmlbgNYUWNQ, Abhijith P (unsplash.com/photos/CuFFd7TqZig) and Anil Reddy (unsplash.com/photos/FDs7pSs_wqE)
+  - Version 3, other sections:
+    - Village elder (3:30 pm): Vardan Sharma (unsplash.com/photos/ejb7mCeWO0o)
+    - Folk musician (7:30 pm): RUBENSTEIN REBELLO (unsplash.com/photos/qOgRn1DC8ks)
+    - Experiences slider: Ride, Meghna Rawat (unsplash.com/photos/tNxbVY83AfU); Camp, Bernd Dittrich (unsplash.com/photos/h1zE_xLhsXg); Celebrate, Anil Reddy (unsplash.com/photos/FDs7pSs_wqE); Explore, Rohit Dey (unsplash.com/photos/ErMX1_R_OUs)
+    - Red dunes under the Milky Way (oval): Sergey Pesterev (unsplash.com/photos/XaidrBZfEwU)
+    - Riders at dusk (enquiry background): Ryan Cheng (unsplash.com/photos/EnvfrlmAxfg)
+  - From version 2, still used (all taken in Jaisalmer or the Thar):
+    - Camel rider at sunset: Sumit Kr Sau (unsplash.com/photos/DmK8oBcHLck)
+    - Riders on the dunes: Oren Yomtov (unsplash.com/photos/FAcfTXBw95s)
+    - Decorated camel: Rishabh dev (unsplash.com/photos/DKLf--tpmA8)
+    - Dunes at sunset: Arshla Jindal (unsplash.com/photos/5QMujm4KJPA)
+    - Three camels resting: Hardik Moradiya (unsplash.com/photos/2E5b80ReS7A)
+    - Haveli street: ViRaL Patel (unsplash.com/photos/uy3kVWrmRhg)
+    - Fort with birds: jacopo marello (unsplash.com/photos/bOti4ZCWD7A)
+    - Cameleer on an empty dune: Shravan K Acharya (unsplash.com/photos/vFvfgCnrW4A)
+- **Tip:** a 15–20 second video of **your own** camels and camp at sunset, or a drone shot of your camp, would make the hero even more personal. Send one and I'll grade it to match and add it to the film.
 
 ## 7. For the developer (technical notes)
 
-- **Files:** `index.html`, `assets/css/style.css`, `assets/js/main.js` (core animations), `assets/js/enhance.js` (version 2: timeline, finder, compare slider, floating photos, card tilt), images in `assets/img/` (WebP), videos in `assets/video/` (H.264 MP4, no sound: hero 2.6 MB, night sky 1.6 MB, fort 2.6 MB; the night-sky and fort videos load only when you scroll near them).
+- **Files:** `index.html`, `assets/css/style.css`, `assets/js/hero.js` (version 3: royal opening, hero film, sand-wind changes, dust, live clock, chapters), `assets/js/main.js` (core animations), `assets/js/enhance.js` (version 2: timeline, finder, compare slider, floating photos, card tilt), images in `assets/img/` (WebP; hero film in `assets/img/hero/`), videos in `assets/video/` (H.264 MP4, no sound).
+- **Videos:** hero fort 5.6 MB (1920×1080, computers) or 2.5 MB (720×1280, phones: the page picks one by screen shape), tours band fort 5.1 MB, fort walls 1.0 MB, night sky 1.6 MB. Only the hero video loads at the start; the others load when you scroll near them.
+- **Hero film:** each photo has 1600 px and 2560 px versions for computers and a 1080×1920 version for phones (`<picture>` and `srcset`), and loads one shot ahead. The film is drawn by a small WebGL shader written for this page (no extra library): Ken Burns zoom, mouse parallax, heat shimmer and the sand-wind change. If WebGL is not available, the page is opened from a file, or "reduce motion" is on, it uses normal images with CSS wipes instead, so nothing breaks. It pauses when the hero is off screen or the tab is hidden.
+- **Opening:** plays on every page load: at least 2.9 s of loading animation (it waits up to 6 s for the first video), then a 3.3 s reveal that scroll, touch or a key speeds up. A 9-second safety timer shows the page if loading gets stuck. For the real site, consider playing it once per visit with `sessionStorage`.
+- **Clock:** sunrise and sunset come from the NOAA formula for Jaisalmer (26.92° N, 70.91° E, IST), worked out in the browser and updated every 20 seconds.
 - **Libraries** (in `assets/js/vendor/`, no CDN needed): GSAP 3.15.1 with ScrollTrigger and SplitText (free under the GSAP Standard License) and Lenis 1.3.30 for smooth scrolling (MIT).
 - **Links** to other pages use the live site's full URLs so the copy works by itself. On the real site they can become relative links.
 - **Packages are hard-coded** in this copy. The live site renders them from its CMS, so the developer should connect the new card design to the same data.
@@ -145,4 +192,4 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 - **Speed:** images are lazy-loaded with fixed sizes (no layout jumps), the fort video only loads when you scroll to it, and only 2 font families load.
 - **SEO:** the same title, description and keywords; one H1; a TravelAgency schema (business name, address, phone, social profiles) added for Google.
 - **Accessibility:** keyboard-friendly menu, slider, tabs and FAQ; a "Skip to content" link; alt text on images; good colour contrast; and reduced-motion support.
-- **Single-file preview:** `python3 tools/build_preview.py` rebuilds `preview/real-desert-man-homepage-preview.html` after any change.
+- **Preview copies:** `python3 tools/build_share_page.py` rebuilds `preview.html` (the online preview: noindex, with a "Redesign preview, not the live site" badge). `python3 tools/build_preview.py` still makes a single self-contained file, but with the version 3 videos and photos it is about 33 MB, so the link or the zip is easier to share.

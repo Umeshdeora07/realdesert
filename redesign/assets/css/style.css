@@ -13,7 +13,9 @@
   --line: rgba(23, 20, 31, .13);
   --accent: #C4501F;
   --accent-2: #A3401A;
-  --gold: #E2B05E;
+  --gold: #DDB46A;
+  --gold-2: #B98D45;
+  --royal: #15112A;
   --night: #13111D;
   --night-2: #1D1A2B;
   --cream: #FBF7F0;
@@ -151,22 +153,6 @@ p .link { text-transform: none; letter-spacing: 0; font-size: inherit; font-weig
 }
 .round-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 .round-btn:disabled { opacity: .35; pointer-events: none; }
-
-/* ---------- Preloader ---------- */
-.loader { display: none; }
-.js .loader {
-  display: grid; place-items: center;
-  position: fixed; inset: 0; z-index: 900;
-  background: var(--bg-2);
-  clip-path: inset(0% 0% 0% 0%);
-}
-.loader__inner { display: grid; justify-items: center; gap: 18px; }
-.loader__logo { width: 96px; height: 96px; }
-.loader__word {
-  font-family: var(--f-display); font-size: 28px; letter-spacing: .02em; margin: 0;
-}
-.loader__bar { width: 160px; height: 1px; background: var(--line); overflow: hidden; }
-.loader__bar span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
 /* ---------- Cursor ---------- */
 .cursor {
@@ -870,3 +856,150 @@ p .link { text-transform: none; letter-spacing: 0; font-size: inherit; font-weig
 .quickbook { position: relative; z-index: 3; padding: 34px var(--pad) 10px; }
 .quickbook .booking { position: relative; left: auto; bottom: auto; transform: none; margin: 0 auto; box-shadow: 0 30px 70px -30px rgba(23, 20, 31, .35); border: 1px solid var(--line); }
 @media (max-width: 960px) { .quickbook { display: none; } }
+
+
+/* =========================================================
+   v3: royal arch intro + cinematic hero film
+   ========================================================= */
+
+/* --- Royal accents --- */
+.btn--gold {
+  background: linear-gradient(135deg, #EED39A 0%, #D7AC5E 52%, #B98D45 100%);
+  color: #1B1530; box-shadow: 0 14px 34px -14px rgba(221, 180, 106, .75);
+}
+.btn--gold:hover { background: linear-gradient(135deg, #F6E2B4 0%, #E0B96E 52%, #C79A50 100%); color: #120F1E; }
+
+/* --- While the intro plays --- */
+html.is-intro, html.is-intro body { overflow: hidden; }
+html.is-intro .header { opacity: 0; visibility: hidden; }
+html.is-intro .hero__title,
+html.is-intro .hero__eyebrow,
+html.is-intro .hero__ctas,
+html.is-intro .hero__bar,
+html.is-intro .hero__scroll { visibility: hidden; }
+html.is-intro .cursor { opacity: 0; }
+html.is-intro .hero.is-intro { background: radial-gradient(120% 90% at 50% 44%, #2B2245 0%, var(--royal) 55%, #0C0A17 100%); }
+html.is-intro .hero.is-intro .hero__media { clip-path: inset(50% 50% 50% 50%); }
+html:not(.is-intro) .hero-intro,
+html:not(.is-intro) .hero-arch,
+html:not(.is-intro) .hero-stack { display: none; }
+
+/* --- Hero film --- */
+.hero { padding-bottom: 0; }
+.hero__media { background: var(--royal); }
+.film { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 47%; }
+.film__shot { position: absolute; inset: 0; opacity: 0; }
+.film__shot.is-active { opacity: 1; z-index: 1; }
+.film__shot.is-next { opacity: 1; z-index: 2; }
+.film__shot picture,
+.film__shot img,
+.film__shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
+.film__shot video { opacity: 0; transition: opacity .8s; }
+.film__shot video.is-ready { opacity: 1; }
+.film__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: 3; }
+.film.is-gl .film__gl { display: block; }
+/* With WebGL the canvas paints the film; the fort video stays live underneath it */
+.film.is-gl .film__shot { opacity: 0; visibility: hidden; }
+.film.is-gl .film__shot:first-child { opacity: 1; visibility: visible; z-index: 0; }
+.hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; mix-blend-mode: screen; }
+.hero__shade { z-index: 5;
+  background:
+    linear-gradient(180deg, rgba(12, 10, 23, .46) 0%, rgba(12, 10, 23, 0) 24%),
+    linear-gradient(0deg, rgba(12, 10, 23, .82) 0%, rgba(12, 10, 23, .34) 34%, rgba(12, 10, 23, 0) 62%),
+    linear-gradient(90deg, rgba(12, 10, 23, .34) 0%, rgba(12, 10, 23, 0) 50%);
+}
+
+/* --- Intro: photos flash inside the arch --- */
+.hero-stack { position: absolute; inset: 0; z-index: 6; background: radial-gradient(120% 90% at 50% 44%, #2B2245 0%, var(--royal) 60%); }
+.hero-stack img {
+  position: absolute; width: var(--aw, 260px); height: var(--ah, 380px);
+  left: calc(50% - var(--aw, 260px) / 2); top: calc(var(--acy, 47vh) - var(--ah, 380px) / 2);
+  object-fit: cover; clip-path: inset(100% 0% 0% 0%);
+}
+.hero-arch { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 12px rgba(221, 180, 106, .45)); }
+.hero-arch path { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+.hero-arch .hero-arch__inner { stroke-width: .8; opacity: .6; }
+.hero-arch__finial { fill: var(--gold); }
+.hero-intro { position: absolute; inset: 0; z-index: 8; pointer-events: none; color: var(--cream); }
+.hero-intro p { margin: 0; }
+.hero-intro__brand { position: absolute; left: var(--pad); bottom: clamp(26px, 6vh, 56px); display: grid; gap: 8px; }
+.hero-intro__name { font-family: var(--f-display); font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1; letter-spacing: .01em; }
+.hero-intro__sub { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.hero-intro__line {
+  position: absolute; left: 0; right: 0; top: calc(var(--acy, 47vh) + var(--ah, 380px) / 2 + 30px);
+  text-align: center; font-family: var(--f-display); font-style: italic; font-size: clamp(1.1rem, 1.5vw, 1.4rem); color: rgba(251, 247, 240, .74);
+}
+.hero-intro__count {
+  position: absolute; right: var(--pad); bottom: clamp(18px, 5vh, 46px);
+  font-family: var(--f-display); font-size: clamp(3.8rem, 8vw, 7.6rem); line-height: .8; color: var(--gold);
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.hero-intro__count small { font-size: .3em; margin-left: .14em; vertical-align: top; letter-spacing: 0; }
+
+/* --- Hero text + bottom bar --- */
+.hero__content { padding-bottom: clamp(26px, 5vh, 52px); }
+.hero__title { margin-bottom: 30px; }
+.hero__bar {
+  position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+  padding-top: 18px; padding-bottom: clamp(20px, 3.6vh, 34px);
+}
+.hero__bar::before {
+  content: ""; position: absolute; top: 0; left: var(--pad); right: var(--pad); height: 1px;
+  background: linear-gradient(90deg, rgba(221, 180, 106, .8), rgba(251, 247, 240, .2) 38%, rgba(251, 247, 240, .2));
+}
+.hero__clock { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; letter-spacing: .04em; color: rgba(251, 247, 240, .82); min-height: 20px; }
+.hero__clock strong { font-weight: 500; color: #fff; }
+.hero__clock-icon { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(221, 180, 106, .2), 0 0 16px rgba(221, 180, 106, .8); }
+.hero__clock.is-night .hero__clock-icon { background: #EEE8F8; box-shadow: 0 0 0 4px rgba(238, 232, 248, .16), 0 0 16px rgba(238, 232, 248, .6); }
+.hero__clock-sep { width: 20px; height: 1px; background: rgba(251, 247, 240, .4); }
+.film__ui { display: grid; justify-items: end; gap: 6px; width: min(440px, 44vw); }
+.film__caption { margin: 0; display: flex; align-items: baseline; gap: 14px; color: rgba(251, 247, 240, .9); }
+.film__num { font-family: var(--f-display); font-size: 21px; line-height: 1; color: var(--gold); }
+.film__name-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: 2px; }
+.film__name { display: inline-block; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
+.film__chapters { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; width: 100%; }
+.film__chapters li { flex: 1; }
+.film__chap { position: relative; display: block; width: 100%; padding: 10px 0; background: none; border: 0; cursor: pointer; }
+.film__chap::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(251, 247, 240, .24); transition: background-color .3s; }
+.film__chap:hover::before { background: rgba(251, 247, 240, .5); }
+.film__chap i { position: relative; display: block; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; box-shadow: 0 0 10px rgba(221, 180, 106, .55); }
+.film__chap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hero__scroll { bottom: clamp(120px, 18vh, 170px); }
+
+@media (max-width: 900px) {
+  .film__ui { width: min(360px, 48vw); }
+}
+@media (max-width: 640px) {
+  .hero__content { padding-bottom: 22px; }
+  .hero__bar { flex-direction: column-reverse; align-items: stretch; gap: 10px; padding-top: 14px; }
+  .film__ui { width: 100%; justify-items: stretch; }
+  .film__caption { justify-content: space-between; }
+  .hero__clock { font-size: 12px; gap: 6px 10px; }
+  .hero__scroll { display: none; }
+  .hero-intro__count { font-size: 3.4rem; }
+  .hero-intro__name { font-size: 1.35rem; }
+  .hero-intro__line { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__shot { transition: opacity .4s; }
+}
+
+/* --- v3 fixes: phones, header button over the film --- */
+.actionbar { transition: transform .7s var(--ease-out); }
+html.is-intro .actionbar { transform: translateY(120%); }
+html.is-intro .float-wa { opacity: 0; visibility: hidden; }
+.header:not(.is-solid) .header__right .btn--accent { background: linear-gradient(135deg, #EED39A 0%, #D7AC5E 52%, #B98D45 100%); color: #1B1530; }
+@media (max-width: 640px) {
+  .hero__bar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 640px) {
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(12, 10, 23, .5) 0%, rgba(12, 10, 23, 0) 20%),
+      linear-gradient(0deg, rgba(12, 10, 23, .92) 0%, rgba(12, 10, 23, .62) 42%, rgba(12, 10, 23, 0) 70%);
+  }
+}
+
+/* The floating WhatsApp button waits until the hero (with its own WhatsApp button) is scrolled past */
+.float-wa { transition: transform .5s var(--ease-out), opacity .45s ease, visibility .45s ease; }
+html.js:not(.past-hero) .float-wa { opacity: 0; visibility: hidden; transform: scale(.85); }

@@ -20,8 +20,8 @@ html = re.sub(r"<title>.*?</title>", "<title>Real Desert Man homepage redesign (
 html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n  <meta name="viewport"', 1)
 
 BADGE = """<style>
-  .preview-badge{position:fixed;left:16px;bottom:16px;z-index:460;background:rgba(19,17,29,.88);color:#FBF7F0;font:500 12px/1 "Jost",system-ui,sans-serif;letter-spacing:.04em;padding:9px 14px;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px)}
-  @media (max-width:640px){.preview-badge{bottom:70px;left:10px;font-size:11px}}
+  .preview-badge{position:fixed;right:16px;top:96px;z-index:460;background:rgba(19,17,29,.88);color:#FBF7F0;font:500 12px/1 "Jost",system-ui,sans-serif;letter-spacing:.04em;padding:9px 14px;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px)}
+  @media (max-width:900px){.preview-badge{top:82px;right:10px;font-size:11px}}
 </style>
 <div class="preview-badge" aria-hidden="true">Redesign preview, not the live site</div>
 """

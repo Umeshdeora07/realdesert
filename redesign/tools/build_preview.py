@@ -51,7 +51,21 @@ def inline_asset(m: re.Match) -> str:
         cache[rel] = data_uri(rel)
     return f'{attr}="{cache[rel]}"'
 
-html = re.sub(r'\b(src|data-src|poster|href)="(assets/(?:img|video)/[^"]+)"', inline_asset, html)
+html = re.sub(r'\b(src|data-src|data-src-portrait|poster|href)="(assets/(?:img|video)/[^"]+)"', inline_asset, html)
+
+# Responsive image lists (srcset / data-srcset): inline every file named in the list
+def inline_srcset(m: re.Match) -> str:
+    def one(part: str) -> str:
+        bits = part.strip().split()
+        rel = bits[0]
+        if rel.startswith("assets/"):
+            if rel not in cache:
+                cache[rel] = data_uri(rel)
+            bits[0] = cache[rel]
+        return " ".join(bits)
+    return f'{m.group(1)}="' + ", ".join(one(x) for x in m.group(2).split(",")) + '"'
+
+html = re.sub(r'\b(srcset|data-srcset)="([^"]*assets/[^"]*)"', inline_srcset, html)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding="utf-8")
