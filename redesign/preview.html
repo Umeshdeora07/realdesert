@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://www.realdesertmansafarijaisalmer.com/">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://www.realdesertmansafarijaisalmer.com/images/camel-safari-in-jaisalmer.jpg">
-  <meta name="theme-color" content="#FAF6EF">
+  <meta name="theme-color" content="#13111D">
   <link rel="icon" href="assets/img/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero/fort-poster.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/hero/fort-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/night-poster.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/night-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -162,59 +162,19 @@
   <section class="hero is-intro" id="top" data-hero>
     <div class="hero__media" data-hero-media>
       <div class="film" data-film>
-        <div class="film__shot is-active" data-shot data-name="Jaisalmer Fort, the Golden Fort" data-life="8" data-focus="0.5,0.5" data-haze="0">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero/fort-poster-m.webp">
-            <img src="assets/img/hero/fort-poster.webp" alt="Aerial view of Jaisalmer Fort, the Golden Fort, rising above the old city" width="1920" height="1080" fetchpriority="high">
-          </picture>
-          <video muted loop playsinline preload="none" data-src="assets/video/hero-fort.mp4" data-src-portrait="assets/video/hero-fort-portrait.mp4" aria-hidden="true"></video>
-        </div>
-        <div class="film__shot" data-shot data-name="Painted camels of the Thar" data-focus="0.7,0.55" data-focus-m="0.36,0.5" data-haze="1">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/camel-m.webp">
-            <img data-srcset="assets/img/hero/camel-1600.webp 1600w, assets/img/hero/camel-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/camel-1600.webp" alt="A camel in a bright Rajasthani saddle cloth walking over golden dunes" width="2560" height="1440" decoding="async">
-          </picture>
-        </div>
-        <div class="film__shot" data-shot data-name="Golden dunes, far from the crowds" data-focus="0.5,0.6" data-haze="1">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/dunes-m.webp">
-            <img data-srcset="assets/img/hero/dunes-1600.webp 1600w, assets/img/hero/dunes-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/dunes-1600.webp" alt="A camel caravan crossing wide golden sand dunes" width="2560" height="1440" decoding="async">
-          </picture>
-        </div>
-        <div class="film__shot" data-shot data-name="Sunset rides" data-focus="0.6,0.5" data-haze="0.6">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/sunset-m.webp">
-            <img data-srcset="assets/img/hero/sunset-1600.webp 1600w, assets/img/hero/sunset-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/sunset-1600.webp" alt="Camels and a cameleer in silhouette against a red desert sunset" width="2560" height="1440" decoding="async">
-          </picture>
-        </div>
-        <div class="film__shot" data-shot data-name="The Golden City by night" data-focus="0.45,0.6" data-haze="0">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/fortnight-m.webp">
-            <img data-srcset="assets/img/hero/fortnight-1600.webp 1600w, assets/img/hero/fortnight-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/fortnight-1600.webp" alt="The lit walls of Jaisalmer Fort under a sky full of stars" width="2560" height="1440" decoding="async">
-          </picture>
-        </div>
-        <div class="film__shot" data-shot data-name="A billion stars over the dunes" data-focus="0.5,0.5" data-haze="0">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/hero/stars-m.webp">
-            <img data-srcset="assets/img/hero/stars-1600.webp 1600w, assets/img/hero/stars-2560.webp 2560w" sizes="100vw" data-src="assets/img/hero/stars-1600.webp" alt="The Milky Way above camels resting on the dunes at night" width="2560" height="1440" decoding="async">
-          </picture>
-        </div>
-        <canvas class="film__gl" data-film-gl aria-hidden="true"></canvas>
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero/night-poster-m.webp">
+          <img class="film__poster" src="assets/img/hero/night-poster.webp" alt="Jaisalmer Fort lit up at night under the Milky Way" width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <video class="film__video" muted loop playsinline preload="none" data-src="assets/video/hero-night.mp4" data-src-portrait="assets/video/hero-night-portrait.mp4" aria-hidden="true"></video>
       </div>
       <canvas class="hero__dust" data-dust aria-hidden="true"></canvas>
       <div class="hero__shade"></div>
-      <div class="hero-stack" data-stack aria-hidden="true">
-        <img src="assets/img/hero/stack-1.webp" alt="" width="640" height="928">
-        <img src="assets/img/hero/stack-2.webp" alt="" width="640" height="928">
-        <img src="assets/img/hero/stack-3.webp" alt="" width="640" height="928">
-        <img src="assets/img/hero/stack-4.webp" alt="" width="640" height="928">
-        <img src="assets/img/hero/stack-5.webp" alt="" width="640" height="927">
-      </div>
     </div>
     <svg class="hero-arch" data-arch aria-hidden="true" focusable="false"><path class="hero-arch__outer" data-arch-outer/><path class="hero-arch__inner" data-arch-inner/><circle class="hero-arch__finial" data-arch-finial r="3"/></svg>
     <div class="hero-intro" data-intro aria-hidden="true">
       <p class="hero-intro__brand" data-intro-fade><span class="hero-intro__name">Real Desert Man</span><span class="hero-intro__sub">Camel Safari &middot; Jaisalmer, Rajasthan</span></p>
-      <p class="hero-intro__line" data-intro-fade>The Golden City is waking up</p>
+      <p class="hero-intro__line" data-intro-fade>Night falls on the Golden City</p>
       <p class="hero-intro__count" data-intro-fade><span data-intro-count>0</span><small>%</small></p>
     </div>
     <div class="hero__content container">
@@ -227,7 +187,12 @@
     </div>
     <div class="hero__bar container">
       <p class="hero__clock" data-clock></p>
-      <div class="film__ui" data-film-ui></div>
+      <div class="hero__film">
+        <p class="hero__caption"><span class="hero__caption-place">Jaisalmer Fort</span><span class="hero__caption-name">The Golden City by night</span></p>
+        <button class="hero__toggle" type="button" data-film-toggle aria-pressed="false" aria-label="Pause the background video">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hero__toggle-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="hero__toggle-play" d="M8.5 5.5v13l10.5-6.5z"/></svg>
+        </button>
+      </div>
     </div>
     <a class="hero__scroll" href="#intro" aria-label="Scroll to content"><span></span></a>
   </section>
@@ -292,18 +257,31 @@
 
   <!-- ===================== INTRO ===================== -->
   <section class="intro section" id="intro">
-    <div class="intro__floats" aria-hidden="true">
-      <figure class="float float--1" data-float="22"><img src="assets/img/ph-camel-decorated.webp" alt="" width="1400" height="933" loading="lazy"></figure>
-      <figure class="float float--2" data-float="-16"><img src="assets/img/ph-fort-birds.webp" alt="" width="1400" height="1050" loading="lazy"></figure>
-      <figure class="float float--3" data-float="-26"><img src="assets/img/ph-haveli-street.webp" alt="" width="1000" height="1333" loading="lazy"></figure>
-      <figure class="float float--4" data-float="18"><img src="assets/img/ph-camels-resting.webp" alt="" width="1600" height="1066" loading="lazy"></figure>
-    </div>
     <div class="container container--narrow intro__inner">
       <img class="intro__mark" src="assets/img/logo.webp" alt="" width="64" height="64" loading="lazy" data-fade>
       <p class="eyebrow" data-fade>Jaisalmer, the Golden City</p>
       <h2 class="h2" data-split>Where the city ends,<br><em>the real desert begins</em></h2>
       <p class="intro__text" data-words>Jaisalmer rises from the Thar in western Rajasthan, crowned by Sonar Quila, one of the world&rsquo;s few living forts. Beyond its golden walls lie quiet dunes, desert villages and skies full of stars. We take you there.</p>
     </div>
+
+    <div class="container intro__pair">
+      <figure class="intro__shot intro__shot--city" data-intro-shot>
+        <div class="intro__frame"><img src="assets/img/intro/city-760.webp" srcset="assets/img/intro/city-760.webp 760w, assets/img/intro/city-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" alt="The golden sandstone walls, bastions and houses of Jaisalmer Fort" width="1200" height="1500" loading="lazy" decoding="async"></div>
+        <figcaption><span class="intro__num">01</span><span><strong>The Golden City</strong>Sonar Quila, a living fort since 1156</span></figcaption>
+      </figure>
+      <figure class="intro__shot intro__shot--desert" data-intro-shot>
+        <div class="intro__frame"><img src="assets/img/intro/desert-840.webp" srcset="assets/img/intro/desert-840.webp 840w, assets/img/intro/desert-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 54vw" alt="A camel cart crossing the crest of a sand dune in the Thar" width="1400" height="1200" loading="lazy" decoding="async"></div>
+        <figcaption><span class="intro__num">02</span><span><strong>The real desert</strong>Dunes, villages and open sky beyond the walls</span></figcaption>
+      </figure>
+    </div>
+
+    <figure class="intro__wide" data-intro-wide>
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/img/intro/sunset-m.webp">
+        <img src="assets/img/intro/sunset-1600.webp" srcset="assets/img/intro/sunset-1600.webp 1600w, assets/img/intro/sunset-2560.webp 2560w" sizes="100vw" alt="Camels and a cameleer in silhouette against a red desert sunset" width="2560" height="1706" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="intro__wide-cap"><span class="intro__num">03</span><span><strong>Sunset rides</strong>Golden hour on the dunes, far from the crowds</span></figcaption>
+    </figure>
   </section>
 
   <!-- ===================== STORY ===================== -->

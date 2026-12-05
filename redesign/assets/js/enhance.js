@@ -3,7 +3,8 @@
    - "A night in the Thar": pinned horizontal timeline with a moving sky
    - Safari finder (3 questions -> suggested package -> WhatsApp)
    - Tourist point vs real desert: before/after slider
-   - Floating photos around the intro, 3D tilt on cards, scroll progress
+   - Big photos in the intro (city, desert, a sunset that opens to full width),
+     3D tilt on cards, scroll progress
    Works without GSAP too (finder + slider), and respects reduced motion.
    ========================================================= */
 (function () {
@@ -179,23 +180,29 @@
     initJourney(gsap, ST);
     if (reduceMotion) { ST.refresh(); return; }
 
-    // Floating photos around the intro: curtain reveal, scroll parallax, mouse depth
-    var floats = $$('[data-float]');
-    floats.forEach(function (el, i) {
-      var amt = parseFloat(el.getAttribute('data-float')) || 15;
-      gsap.fromTo(el, { yPercent: amt }, { yPercent: -amt, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
-      gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.6, ease: 'expo.inOut', delay: i * 0.12, scrollTrigger: { trigger: '.intro', start: 'top 72%', once: true } });
-      gsap.from($('img', el), { scale: 1.6, duration: 2.2, ease: 'expo.out', delay: i * 0.12, scrollTrigger: { trigger: '.intro', start: 'top 72%', once: true } });
+    // "Where the city ends": big photos open up, drift with the scroll,
+    // and the sunset grows from a framed window to the full width of the screen
+    $$('[data-intro-shot]').forEach(function (fig, i) {
+      var frame = $('.intro__frame', fig), img = $('img', fig), cap = $('figcaption', fig);
+      if (!frame || !img) return;
+      var enter = { trigger: fig, start: 'top 86%', once: true };
+      gsap.fromTo(frame, { clipPath: 'inset(16% 9% 0% 9% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 1.7, ease: 'expo.out', scrollTrigger: enter });
+      gsap.fromTo(img, { scale: 1.32 }, { scale: 1.1, duration: 2.4, ease: 'expo.out', scrollTrigger: enter });
+      gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (cap) gsap.from(cap, { autoAlpha: 0, y: 24, duration: 1.2, delay: 0.35, scrollTrigger: enter });
+      if (i % 2 && window.innerWidth > 760) {
+        gsap.fromTo(fig, { y: 70 }, { y: -70, ease: 'none', scrollTrigger: { trigger: '.intro__pair', start: 'top bottom', end: 'bottom top', scrub: true } });
+      }
     });
-    var intro = $('.intro');
-    if (intro && floats.length && finePointer) {
-      var movers = floats.map(function (el, i) {
-        return { x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3' }), depth: [28, -22, 18, -30][i % 4] };
-      });
-      intro.addEventListener('pointermove', function (e) {
-        var px = e.clientX / window.innerWidth - 0.5, py = e.clientY / window.innerHeight - 0.5;
-        movers.forEach(function (m) { m.x(px * m.depth); m.y(py * m.depth); });
-      });
+    var wide = $('[data-intro-wide]');
+    if (wide) {
+      var narrowScreen = window.innerWidth <= 700;
+      gsap.timeline({ scrollTrigger: { trigger: wide, start: 'top 92%', end: 'top 6%', scrub: true } })
+        .fromTo(wide, { clipPath: narrowScreen ? 'inset(4% 5% 4% 5% round 18px)' : 'inset(7% 17% 7% 17% round 28px)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' }, 0)
+        .fromTo($('img', wide), { scale: 1.32 }, { scale: 1, ease: 'none' }, 0);
+      var wideCap = $('.intro__wide-cap', wide);
+      if (wideCap) gsap.from(wideCap, { autoAlpha: 0, y: 30, duration: 1.3, scrollTrigger: { trigger: wide, start: 'top 22%', once: true } });
     }
 
     // Before/after slider: show people it moves

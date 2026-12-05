@@ -322,11 +322,17 @@
 
     /* --- Header: solid after hero, hides on scroll down --- */
     var header = $('[data-header]');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    var themeNow = '';
     var lastY = window.pageYOffset;
     function onScroll() {
       var y = window.pageYOffset;
       var heroH = ($('.hero') || { offsetHeight: 600 }).offsetHeight;
-      header.classList.toggle('is-solid', y > heroH - 120);
+      var solid = y > heroH - 120;
+      header.classList.toggle('is-solid', solid);
+      // Phone browser bar: night blue over the night film, sand once the page turns light
+      var theme = solid ? '#FAF6EF' : '#13111D';
+      if (themeMeta && theme !== themeNow) { themeMeta.setAttribute('content', theme); themeNow = theme; }
       // The hero has its own WhatsApp button; the floating one appears after it
       document.documentElement.classList.toggle('past-hero', y > heroH * 0.5);
       var goingDown = y > lastY;

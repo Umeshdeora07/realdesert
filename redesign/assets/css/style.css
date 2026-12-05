@@ -696,16 +696,48 @@ p .link { text-transform: none; letter-spacing: 0; font-size: inherit; font-weig
     radial-gradient(ellipse at 20% 80%, rgba(196, 80, 31, .25), transparent 60%);
 }
 
-/* ---------- Intro floating photos ---------- */
-.intro { position: relative; overflow: hidden; padding-block: clamp(120px, 16vw, 240px); }
+/* ---------- Intro: "Where the city ends" with big photos ---------- */
+.intro { position: relative; overflow: hidden; padding-top: clamp(110px, 14vw, 210px); padding-bottom: 0; }
 .intro__inner { position: relative; z-index: 2; }
-.intro__floats { position: absolute; inset: 0; pointer-events: none; }
-.float { position: absolute; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(23, 20, 31, .35); will-change: transform; }
-.float img { width: 100%; height: 100%; object-fit: cover; }
-.float--1 { width: clamp(150px, 15vw, 250px); aspect-ratio: 4 / 3; left: 4%; top: 12%; transform: rotate(-4deg); }
-.float--2 { width: clamp(140px, 13vw, 220px); aspect-ratio: 1; right: 5%; top: 8%; transform: rotate(3deg); }
-.float--3 { width: clamp(120px, 11vw, 190px); aspect-ratio: 3 / 4; left: 8%; bottom: 8%; transform: rotate(3deg); }
-.float--4 { width: clamp(150px, 15vw, 260px); aspect-ratio: 3 / 2; right: 6%; bottom: 12%; transform: rotate(-3deg); }
+.intro__pair {
+  display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 3.4vw, 56px); align-items: start;
+  margin-top: clamp(64px, 9vw, 130px);
+}
+.intro__shot { margin: 0; }
+.intro__shot--desert { margin-top: clamp(60px, 11vw, 180px); }
+.intro__frame { position: relative; overflow: hidden; border-radius: 6px; background: var(--bg-2); }
+.intro__shot--city .intro__frame { aspect-ratio: 4 / 5; }
+.intro__shot--desert .intro__frame { aspect-ratio: 7 / 6; }
+.intro__frame img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.intro__shot figcaption,
+.intro__wide-cap { display: flex; gap: 18px; align-items: baseline; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.intro__shot figcaption { margin-top: 20px; }
+.intro__num { font-family: var(--f-display); font-size: 22px; line-height: 1; color: var(--gold-2); }
+.intro__shot figcaption strong,
+.intro__wide-cap strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.1; color: var(--ink); margin-bottom: 4px; }
+
+/* The sunset opens up to the full width of the screen as you scroll */
+.intro__wide { position: relative; margin: clamp(90px, 11vw, 170px) 0 0; height: 92vh; height: 92svh; min-height: 520px; overflow: hidden; background: #1a0d10; }
+.intro__wide picture,
+.intro__wide img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.intro__wide img { object-fit: cover; object-position: 50% 45%; transform-origin: 50% 60%; }
+.intro__wide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 8, 12, .55) 0%, rgba(14, 8, 12, 0) 34%); pointer-events: none; }
+.intro__wide-cap {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad) clamp(26px, 5vh, 52px); color: rgba(251, 247, 240, .8);
+}
+.intro__wide-cap strong { color: #fff; }
+.intro__wide-cap .intro__num { color: var(--gold); }
+@media (max-width: 760px) {
+  .intro__pair { grid-template-columns: 1fr; gap: 48px; }
+  .intro__shot--desert { margin-top: 0; }
+  .intro__shot--desert .intro__frame { aspect-ratio: 1 / 1; }
+  .intro__shot--desert .intro__frame img { object-position: 40% 50%; }
+}
+@media (max-width: 700px) {
+  .intro__wide { height: 125vw; min-height: 0; max-height: 86svh; }
+  .intro__wide img { object-position: 50% 50%; }
+}
 
 /* ---------- Journey: pinned horizontal timeline ---------- */
 .journey { --sky: #EADCC2; --sky-ink: #17141F; position: relative; background: var(--sky); color: var(--sky-ink); }
@@ -797,13 +829,9 @@ p .link { text-transform: none; letter-spacing: 0; font-size: inherit; font-weig
 .card:hover .card__media::after { opacity: 1; }
 
 /* ---------- v2 responsive ---------- */
-@media (max-width: 1180px) {
-  .float--3, .float--4 { display: none; }
-}
 @media (max-width: 960px) {
   .finder__grid, .compare__grid { grid-template-columns: 1fr; }
   .compare__frame { max-width: 520px; width: 100%; margin-inline: auto; }
-  .intro__floats { display: none; }
 }
 @media (max-width: 900px) {
   .journey__pin { height: auto; display: block; overflow: visible; }
@@ -881,41 +909,26 @@ html.is-intro .cursor { opacity: 0; }
 html.is-intro .hero.is-intro { background: radial-gradient(120% 90% at 50% 44%, #2B2245 0%, var(--royal) 55%, #0C0A17 100%); }
 html.is-intro .hero.is-intro .hero__media { clip-path: inset(50% 50% 50% 50%); }
 html:not(.is-intro) .hero-intro,
-html:not(.is-intro) .hero-arch,
-html:not(.is-intro) .hero-stack { display: none; }
+html:not(.is-intro) .hero-arch { display: none; }
 
-/* --- Hero film --- */
-.hero { padding-bottom: 0; }
+/* --- Hero film (v4): one seamless night loop of the Golden City --- */
+.hero { padding-bottom: 0; justify-content: flex-start; }
 .hero__media { background: var(--royal); }
 .film { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 47%; }
-.film__shot { position: absolute; inset: 0; opacity: 0; }
-.film__shot.is-active { opacity: 1; z-index: 1; }
-.film__shot.is-next { opacity: 1; z-index: 2; }
-.film__shot picture,
-.film__shot img,
-.film__shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
-.film__shot video { opacity: 0; transition: opacity .8s; }
-.film__shot video.is-ready { opacity: 1; }
-.film__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: 3; }
-.film.is-gl .film__gl { display: block; }
-/* With WebGL the canvas paints the film; the fort video stays live underneath it */
-.film.is-gl .film__shot { opacity: 0; visibility: hidden; }
-.film.is-gl .film__shot:first-child { opacity: 1; visibility: visible; z-index: 0; }
+.film picture { position: absolute; inset: 0; display: block; }
+.film__poster,
+.film__video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+.film__video { opacity: 0; transition: opacity 1.2s ease; }
+.film__video.is-ready { opacity: 1; }
 .hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; mix-blend-mode: screen; }
 .hero__shade { z-index: 5;
   background:
-    linear-gradient(180deg, rgba(12, 10, 23, .46) 0%, rgba(12, 10, 23, 0) 24%),
-    linear-gradient(0deg, rgba(12, 10, 23, .82) 0%, rgba(12, 10, 23, .34) 34%, rgba(12, 10, 23, 0) 62%),
-    linear-gradient(90deg, rgba(12, 10, 23, .34) 0%, rgba(12, 10, 23, 0) 50%);
+    radial-gradient(52% 40% at 50% 35%, rgba(8, 6, 19, .46) 0%, rgba(8, 6, 19, 0) 100%),
+    linear-gradient(180deg, rgba(8, 6, 19, .55) 0%, rgba(8, 6, 19, 0) 22%),
+    linear-gradient(0deg, rgba(8, 6, 19, .8) 0%, rgba(8, 6, 19, 0) 24%);
 }
 
-/* --- Intro: photos flash inside the arch --- */
-.hero-stack { position: absolute; inset: 0; z-index: 6; background: radial-gradient(120% 90% at 50% 44%, #2B2245 0%, var(--royal) 60%); }
-.hero-stack img {
-  position: absolute; width: var(--aw, 260px); height: var(--ah, 380px);
-  left: calc(50% - var(--aw, 260px) / 2); top: calc(var(--acy, 47vh) - var(--ah, 380px) / 2);
-  object-fit: cover; clip-path: inset(100% 0% 0% 0%);
-}
+/* --- Intro: the arch, its counter and words --- */
 .hero-arch { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 12px rgba(221, 180, 106, .45)); }
 .hero-arch path { fill: none; stroke: var(--gold); stroke-width: 1.4; }
 .hero-arch .hero-arch__inner { stroke-width: .8; opacity: .6; }
@@ -936,52 +949,72 @@ html:not(.is-intro) .hero-stack { display: none; }
 }
 .hero-intro__count small { font-size: .3em; margin-left: .14em; vertical-align: top; letter-spacing: 0; }
 
-/* --- Hero text + bottom bar --- */
-.hero__content { padding-bottom: clamp(26px, 5vh, 52px); }
-.hero__title { margin-bottom: 30px; }
+/* --- Hero text: centred in the night sky above the fort --- */
+.hero__content {
+  padding-top: calc(var(--header-h) + clamp(28px, 9vh, 110px)); padding-bottom: 24px;
+  display: grid; justify-items: center; text-align: center;
+}
+.hero__eyebrow { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 26px; color: var(--cream); opacity: 1; }
+.hero__eyebrow::before,
+.hero__eyebrow::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, rgba(221, 180, 106, 0), var(--gold)); }
+.hero__eyebrow::after { transform: scaleX(-1); }
+.hero__title {
+  font-size: clamp(2.7rem, min(6.2vw, 11.5vh), 6.6rem); line-height: .98; max-width: none; margin: 0 0 38px;
+  text-shadow: 0 4px 44px rgba(6, 5, 14, .6);
+}
+.hero__ctas { justify-content: center; }
+
+/* --- Bottom bar: Jaisalmer clock, caption, pause --- */
 .hero__bar {
-  position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+  margin-top: auto; position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 28px;
   padding-top: 18px; padding-bottom: clamp(20px, 3.6vh, 34px);
 }
 .hero__bar::before {
   content: ""; position: absolute; top: 0; left: var(--pad); right: var(--pad); height: 1px;
-  background: linear-gradient(90deg, rgba(221, 180, 106, .8), rgba(251, 247, 240, .2) 38%, rgba(251, 247, 240, .2));
+  background: linear-gradient(90deg, rgba(251, 247, 240, .08), rgba(221, 180, 106, .75) 50%, rgba(251, 247, 240, .08));
 }
 .hero__clock { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; letter-spacing: .04em; color: rgba(251, 247, 240, .82); min-height: 20px; }
 .hero__clock strong { font-weight: 500; color: #fff; }
 .hero__clock-icon { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(221, 180, 106, .2), 0 0 16px rgba(221, 180, 106, .8); }
 .hero__clock.is-night .hero__clock-icon { background: #EEE8F8; box-shadow: 0 0 0 4px rgba(238, 232, 248, .16), 0 0 16px rgba(238, 232, 248, .6); }
 .hero__clock-sep { width: 20px; height: 1px; background: rgba(251, 247, 240, .4); }
-.film__ui { display: grid; justify-items: end; gap: 6px; width: min(440px, 44vw); }
-.film__caption { margin: 0; display: flex; align-items: baseline; gap: 14px; color: rgba(251, 247, 240, .9); }
-.film__num { font-family: var(--f-display); font-size: 21px; line-height: 1; color: var(--gold); }
-.film__name-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: 2px; }
-.film__name { display: inline-block; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
-.film__chapters { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; width: 100%; }
-.film__chapters li { flex: 1; }
-.film__chap { position: relative; display: block; width: 100%; padding: 10px 0; background: none; border: 0; cursor: pointer; }
-.film__chap::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(251, 247, 240, .24); transition: background-color .3s; }
-.film__chap:hover::before { background: rgba(251, 247, 240, .5); }
-.film__chap i { position: relative; display: block; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; box-shadow: 0 0 10px rgba(221, 180, 106, .55); }
-.film__chap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.hero__scroll { bottom: clamp(120px, 18vh, 170px); }
+.hero__film { display: flex; align-items: center; gap: 16px; }
+.hero__caption { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(251, 247, 240, .88); }
+.hero__caption-place { font-family: var(--f-display); font-size: 18px; font-style: italic; letter-spacing: .01em; text-transform: none; color: var(--gold); }
+.hero__caption-name { white-space: nowrap; }
+.hero__toggle {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(251, 247, 240, .42); color: #fff; background: rgba(251, 247, 240, .04);
+  transition: background-color .3s, border-color .3s;
+}
+.hero__toggle:hover { background: rgba(251, 247, 240, .14); border-color: rgba(251, 247, 240, .8); }
+.hero__toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.hero__toggle[hidden] { display: none; }
+.hero__toggle svg { width: 15px; height: 15px; fill: currentColor; }
+.hero__toggle-play { display: none; }
+.hero.is-paused .hero__toggle-play { display: block; }
+.hero.is-paused .hero__toggle-pause { display: none; }
+.hero__scroll { left: 50%; right: auto; margin-left: -.5px; bottom: clamp(20px, 3.6vh, 34px); height: 46px; z-index: 3; }
 
 @media (max-width: 900px) {
-  .film__ui { width: min(360px, 48vw); }
+  .hero__caption { flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
 }
 @media (max-width: 640px) {
-  .hero__content { padding-bottom: 22px; }
-  .hero__bar { flex-direction: column-reverse; align-items: stretch; gap: 10px; padding-top: 14px; }
-  .film__ui { width: 100%; justify-items: stretch; }
-  .film__caption { justify-content: space-between; }
+  .hero__content { padding-top: calc(var(--header-h) + clamp(24px, 6vh, 56px)); }
+  .hero__eyebrow { gap: 10px; font-size: 11px; letter-spacing: .16em; margin-bottom: 20px; }
+  .hero__eyebrow::before, .hero__eyebrow::after { width: 18px; }
+  .hero__title { margin-bottom: 28px; }
+  .hero__ctas { gap: 10px; }
+  .hero__bar { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 14px; }
+  .hero__film { justify-content: space-between; }
+  .hero__caption { flex-direction: row; align-items: baseline; text-align: left; }
+  .hero__caption-place { display: none; }
+  .hero__caption-name { font-size: 10.5px; letter-spacing: .18em; }
   .hero__clock { font-size: 12px; gap: 6px 10px; }
   .hero__scroll { display: none; }
   .hero-intro__count { font-size: 3.4rem; }
   .hero-intro__name { font-size: 1.35rem; }
   .hero-intro__line { font-size: 1.05rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .film__shot { transition: opacity .4s; }
 }
 
 /* --- v3 fixes: phones, header button over the film --- */
@@ -993,10 +1026,12 @@ html.is-intro .float-wa { opacity: 0; visibility: hidden; }
   .hero__bar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 640px) {
+  /* Phones: the title sits in the sky at the top, the clock over the dark ground below the fort */
   .hero__shade {
     background:
-      linear-gradient(180deg, rgba(12, 10, 23, .5) 0%, rgba(12, 10, 23, 0) 20%),
-      linear-gradient(0deg, rgba(12, 10, 23, .92) 0%, rgba(12, 10, 23, .62) 42%, rgba(12, 10, 23, 0) 70%);
+      radial-gradient(90% 34% at 50% 30%, rgba(8, 6, 19, .5) 0%, rgba(8, 6, 19, 0) 100%),
+      linear-gradient(180deg, rgba(8, 6, 19, .55) 0%, rgba(8, 6, 19, 0) 20%),
+      linear-gradient(0deg, rgba(8, 6, 19, .85) 0%, rgba(8, 6, 19, .4) 22%, rgba(8, 6, 19, 0) 40%);
   }
 }
 
