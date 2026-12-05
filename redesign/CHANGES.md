@@ -16,7 +16,7 @@ This is a **copy** of the homepage, redesigned. The live website
 **Online preview links** (the same page, use either one):
 
 - https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 4)
-- https://raw.githack.com/Umeshdeora07/realdesert/<COMMIT>/redesign/preview.html
+- https://raw.githack.com/Umeshdeora07/realdesert/9438809882d2014611d1ebf1533de094180022d1/redesign/preview.html
 
 | What | Details |
 |---|---|
@@ -41,10 +41,7 @@ Tested in Chrome at computer (1440 px, 1280 px, 2560 px wide), tablet (768 px an
 
 Version 4 replaces the hero film (the fort video, 5 photos, the sand-wind changes and the chapter bars) and the photos inside the opening arch with the night video. Everything else below is still in the page.
 
-**Online preview links** (the same page, use either one):
-
-- https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 3)
-- https://raw.githack.com/Umeshdeora07/realdesert/201ae981d409fd194ce53c7b392f0bf1aa6a73e8/redesign/preview.html
+**Version 3 is still online here, to compare:** https://raw.githack.com/Umeshdeora07/realdesert/201ae981d409fd194ce53c7b392f0bf1aa6a73e8/redesign/preview.html
 
 | What | Details |
 |---|---|
