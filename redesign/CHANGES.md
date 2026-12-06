@@ -72,6 +72,8 @@ Tested in Chrome on a computer (1440 px) and a phone size (390 px): no errors. P
 
 Everything below is still in the page, except the camel hero video, the old loading screen and the night-sky oval video (replaced in version 3) and the floating photos around the intro (replaced in version 4 by big photos).
 
+**Version 2 is still online here, to compare (without the preview label):** https://raw.githack.com/Umeshdeora07/realdesert/283c26b213674c7a56f63c778b099ad596c59f81/redesign-v2/preview.html
+
 | What | Details |
 |---|---|
 | **New hero video** | A 12-second cinematic loop of camels crossing the dunes, camel feet in the sand ripples and a caravan on a dune ridge. All three clips share one warm colour grade, and the end flows back into the start so you never see a jump. It also zooms in and out very slowly, so the first screen keeps moving like an animation. |
@@ -216,4 +218,4 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 - **Speed:** images are lazy-loaded with fixed sizes (no layout jumps), the fort video only loads when you scroll to it, and only 2 font families load.
 - **SEO:** the same title, description and keywords; one H1; a TravelAgency schema (business name, address, phone, social profiles) added for Google.
 - **Accessibility:** keyboard-friendly menu, slider, tabs and FAQ; a "Skip to content" link; alt text on images; good colour contrast; and reduced-motion support.
-- **Preview copies:** `python3 tools/build_share_page.py` rebuilds `preview.html` (the online preview: the same page with a noindex tag, so search engines skip it). Version 3 is kept in the `redesign-v3/` folder at the top of the repository; `python3 tools/build_share_page.py ../redesign-v3` rebuilds its preview. `python3 tools/build_preview.py` still makes a single self-contained file, but with all the videos and photos it is about 28 MB, so the link or the zip is easier to share.
+- **Preview copies:** `python3 tools/build_share_page.py` rebuilds `preview.html` (the online preview: the same page with a noindex tag, so search engines skip it). Versions 2 and 3 are kept in the `redesign-v2/` and `redesign-v3/` folders at the top of the repository; `python3 tools/build_share_page.py ../redesign-v3` (or `../redesign-v2`) rebuilds their previews. `python3 tools/build_preview.py` still makes a single self-contained file, but with all the videos and photos it is about 28 MB, so the link or the zip is easier to share.
