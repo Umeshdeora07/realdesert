@@ -16,7 +16,10 @@ This is a **copy** of the homepage, redesigned. The live website
 **Online preview links** (the same page, use either one):
 
 - https://claude.ai/artifact/31mrnc1QjkVEzgqZh6Z1oj (the same link as before, now showing version 4)
-- https://raw.githack.com/Umeshdeora07/realdesert/9438809882d2014611d1ebf1533de094180022d1/redesign/preview.html
+- https://raw.githack.com/Umeshdeora07/realdesert/df48abed25b95b245b5922af291b608f263800ea/redesign/preview.html
+
+The "Redesign preview, not the live site" label is gone from both links. On the
+githack link the browser tab now shows the normal site title too.
 
 | What | Details |
 |---|---|
