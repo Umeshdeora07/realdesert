@@ -44,7 +44,7 @@ Tested in Chrome at computer (1440 px, 1280 px, 2560 px wide), tablet (768 px an
 
 Version 4 replaces the hero film (the fort video, 5 photos, the sand-wind changes and the chapter bars) and the photos inside the opening arch with the night video. Everything else below is still in the page.
 
-**Version 3 is still online here, to compare:** https://raw.githack.com/Umeshdeora07/realdesert/201ae981d409fd194ce53c7b392f0bf1aa6a73e8/redesign/preview.html
+**Version 3 is still online here, to compare (without the preview label):** https://raw.githack.com/Umeshdeora07/realdesert/26d70ef6513a732a67914fe628947e999a4c6039/redesign-v3/preview.html
 
 | What | Details |
 |---|---|
@@ -216,4 +216,4 @@ People who switch on "reduce motion" on their phone or computer get a calm versi
 - **Speed:** images are lazy-loaded with fixed sizes (no layout jumps), the fort video only loads when you scroll to it, and only 2 font families load.
 - **SEO:** the same title, description and keywords; one H1; a TravelAgency schema (business name, address, phone, social profiles) added for Google.
 - **Accessibility:** keyboard-friendly menu, slider, tabs and FAQ; a "Skip to content" link; alt text on images; good colour contrast; and reduced-motion support.
-- **Preview copies:** `python3 tools/build_share_page.py` rebuilds `preview.html` (the online preview: the same page with a noindex tag, so search engines skip it). `python3 tools/build_preview.py` still makes a single self-contained file, but with all the videos and photos it is about 28 MB, so the link or the zip is easier to share.
+- **Preview copies:** `python3 tools/build_share_page.py` rebuilds `preview.html` (the online preview: the same page with a noindex tag, so search engines skip it). Version 3 is kept in the `redesign-v3/` folder at the top of the repository; `python3 tools/build_share_page.py ../redesign-v3` rebuilds its preview. `python3 tools/build_preview.py` still makes a single self-contained file, but with all the videos and photos it is about 28 MB, so the link or the zip is easier to share.
